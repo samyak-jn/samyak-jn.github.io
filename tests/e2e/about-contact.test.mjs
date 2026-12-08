@@ -80,3 +80,11 @@ test('contact has email and résumé links and no form', async () => {
   assert.equal(await page.locator('.site-footer--plain').count(), 1);
   await context.close();
 });
+
+test('about.html without JS lists the 7 talks with no link back to home', async () => {
+  const { context, page } = await open('about.html', { javaScriptEnabled: false });
+  assert.equal(await page.locator('#conferences .list-row').count(), 7);
+  assert.equal(await page.locator('#conferences a[href="index.html#talks"]').count(), 0);
+  assert.ok(!(await page.locator('#conferences').innerText()).includes('home page'));
+  await context.close();
+});

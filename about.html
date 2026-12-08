@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About · Samyak Jain</title>
+<meta name="description" content="Samyak Jain's experience, education, certifications and talks.">
 <script>(()=>{try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})()</script>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
@@ -27,7 +28,7 @@
       <li><a href="contact.html">contact</a></li>
     </ul>
   </nav>
-  <button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></button>
+  <button class="theme-toggle" type="button" hidden aria-label="Switch to dark theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></button>
 </header>
 
 <main id="main" class="wrap">
@@ -43,17 +44,17 @@
   <section class="section" id="experience">
     <div class="section__head"><div><p class="kicker">Experience</p><h2>Where I have worked</h2></div></div>
     <ol class="timeline">
-      <li class="timeline__item timeline__item--current"><time>Jul 2021 – present</time>
+      <li class="timeline__item timeline__item--current"><span class="timeline__date">Jul 2021 – present</span>
         <h3>Red Hat</h3>
         <p class="role">Senior Software Engineer &amp; Fedora Release Engineering Lead</p>
         <p>I look after how Fedora Linux is built, branched, signed and composed, and how each release gets out the door. I also run GitOps deployments on OpenShift with ArgoCD, write the operational docs for the build process, and mentor newcomers as an Outreachy mentor.</p>
       </li>
-      <li class="timeline__item"><time>Oct 2020 – Jun 2021</time>
+      <li class="timeline__item"><span class="timeline__date">Oct 2020 – Jun 2021</span>
         <h3>Nokia</h3>
         <p class="role">Associate Software Engineer</p>
         <p>Orchestrated the development of the SCM Processor, a key 5G data analysis tool. Received the Nokia Excellence Award.</p>
       </li>
-      <li class="timeline__item"><time>Jun 2020 – Sep 2020</time>
+      <li class="timeline__item"><span class="timeline__date">Jun 2020 – Sep 2020</span>
         <h3>Google Summer of Code, Debian</h3>
         <p class="role">Intern</p>
         <p>Packaged Kotlin for Debian and worked on Android tools packaging, then presented the work at DebConf20.</p>
@@ -101,7 +102,6 @@
       <div class="skills__group">
         <h3>DevOps and version control</h3>
         <ul class="skills__list">
-          <li class="chip">Kubernetes</li>
           <li class="chip">Git</li>
           <li class="chip">GitHub</li>
           <li class="chip">GitLab</li>
@@ -151,9 +151,14 @@
   <section class="section" id="conferences">
     <div class="section__head"><div><p class="kicker">Talks</p><h2>Talks and events</h2></div></div>
     <ul class="plain-list" id="conferences-list">
-      <li class="list-row"><span class="list-row__meta">Talks</span><span><a href="index.html#talks">See talks and events on the home page</a></span></li>
+      <li class="list-row"><span class="list-row__meta">2026</span><span>IndiaFOSS 2026</span></li>
+      <li class="list-row"><span class="list-row__meta">2026</span><span>DevConf India 2026 · Fedora booth</span></li>
+      <li class="list-row"><span class="list-row__meta">2025</span><span>Flock 2025 · Talk on mentoring</span></li>
+      <li class="list-row"><span class="list-row__meta">2024 · Brussels, Belgium</span><span>FOSDEM 2024 · Fedora Release Engineering: Scaling Linux Distribution Releases</span></li>
+      <li class="list-row"><span class="list-row__meta">2023 · Kochi, India</span><span>DebConf 2023 · Booth Duty &amp; Volunteering</span></li>
+      <li class="list-row"><span class="list-row__meta">2023 · Cork, Ireland</span><span>Fedora Flock 2023 · Booth Duty &amp; Presentation</span></li>
+      <li class="list-row"><span class="list-row__meta">2022 · Goa, India</span><span>MiniDebConf Goa 2022 · Volunteering &amp; Presentation</span></li>
     </ul>
-    <noscript><p>The full list needs JavaScript. A short version is on the <a href="index.html#talks">home page</a>.</p></noscript>
   </section>
 </main>
 
