@@ -18,7 +18,10 @@ test('talkLabel', () => {
     { heading: 'Flock 2025 · Talk on mentoring', meta: '2025 · Prague, Czechia' });
   assert.deepEqual(
     talkLabel({ title: 'Flock', talk: 'X', type: 'T', location: null, date: '2026' }),
-    { heading: 'X', meta: '2026' });
+    { heading: 'Flock · X', meta: '2026' });
+  assert.deepEqual(
+    talkLabel({ title: 'FOSDEM 2024', talk: 'X', type: 'Talk', location: 'Brussels', date: '2024-02' }),
+    { heading: 'FOSDEM 2024 · X', meta: '2024 · Brussels' });
   assert.deepEqual(
     talkLabel({ title: 'IndiaFOSS 2026', location: null, date: '2026' }),
     { heading: 'IndiaFOSS 2026', meta: '2026' });

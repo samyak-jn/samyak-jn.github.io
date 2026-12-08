@@ -11,7 +11,7 @@ const yearOf = (date) => String(date ?? '').slice(0, 4);
 
 export function talkLabel(conf) {
   const heading = conf.talk
-    ? conf.talk
+    ? `${conf.title} · ${conf.talk}`
     : (conf.type ? `${conf.title} · ${conf.type}` : conf.title);
   const meta = conf.location != null
     ? `${yearOf(conf.date)} · ${conf.location}`
