@@ -34,14 +34,18 @@
   <section class="blog-top">
     <h1>Writing</h1>
     <p class="blog-top__lede">Fedora release engineering, open source, and the occasional conference story.</p>
-    <label class="blog-search__label" for="q">Search posts</label>
-    <input id="q" class="blog-search" type="search" placeholder="koji, compose, gsoc…" autocomplete="off">
-    <div class="filters" id="filters" role="group" aria-label="Filter by tag"></div>
+    <label hidden class="blog-search__label" for="q">Search posts</label>
+    <input hidden id="q" class="blog-search" type="search" placeholder="koji, compose, gsoc…" autocomplete="off">
+    <div hidden class="filters" id="filters" role="group" aria-label="Filter by tag"></div>
   </section>
 
   <noscript>
     <p class="blog-noscript">The post list needs JavaScript. The series “How Fedora ships”: <a href="post.html?slug=how-a-fedora-release-is-made">part 1</a>, <a href="post.html?slug=what-is-a-fedora-compose">part 2</a>, <a href="post.html?slug=koji-bodhi-pungi-field-guide">part 3</a>.</p>
   </noscript>
+
+  <div class="blog-noscript" id="load-error" hidden>
+    <p>Couldn't load the post list. The series “How Fedora ships”: <a href="post.html?slug=how-a-fedora-release-is-made">part 1</a>, <a href="post.html?slug=what-is-a-fedora-compose">part 2</a>, <a href="post.html?slug=koji-bodhi-pungi-field-guide">part 3</a>.</p>
+  </div>
 
   <section class="series" id="series" hidden>
     <h2 class="series__title">Series · How Fedora ships</h2>

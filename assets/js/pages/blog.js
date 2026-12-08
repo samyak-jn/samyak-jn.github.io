@@ -32,10 +32,10 @@ async function init() {
   try {
     posts = await loadJSONList('data/posts');
   } catch {
-    return; // keep the static fallback
+    $('load-error').hidden = false;
+    return;
   }
-  const minutes = await Promise.all(posts.map(fetchMinutes));
-  posts.forEach((p, i) => { p.minutes = minutes[i]; });
+  const timeSetters = new Map(); // post.id -> (minutes) => void
 
   const state = { query: '', tag: null };
   const entries = []; // { post, node } for every row and series item
@@ -55,7 +55,8 @@ async function init() {
       a.href = href(post);
       body.appendChild(a);
       if (post.excerpt) body.appendChild(el('p', 'post__excerpt', post.excerpt));
-      if (post.minutes != null) body.appendChild(el('p', 'post__time', `${post.minutes} min read`));
+      const rowSetter = (n) => body.appendChild(el('p', 'post__time', `${n} min read`));
+      timeSetters.set(post.id, [rowSetter]);
       li.appendChild(body);
       ul.appendChild(li);
       entries.push({ post, node: li, row: true });
@@ -73,8 +74,9 @@ async function init() {
     const li = el('li', 'series__item');
     const a = el('a', 'series__link');
     a.href = href(post);
-    const meta = `${post.part} of ${seriesPosts.length}` + (post.minutes != null ? ` · ${post.minutes} min` : '');
-    a.appendChild(el('span', 'series__meta', meta));
+    const metaEl = el('span', 'series__meta', `${post.part} of ${seriesPosts.length}`);
+    timeSetters.get(post.id)?.push((n) => { metaEl.textContent += ` · ${n} min`; });
+    a.appendChild(metaEl);
     a.appendChild(el('strong', 'series__name', post.title));
     li.appendChild(a);
     $('series-list').appendChild(li);
@@ -131,8 +133,16 @@ async function init() {
     $('q').focus();
   });
 
-  document.querySelector('.blog-noscript')?.remove();
+  for (const id of ['q', 'filters']) $(id).hidden = false;
+  document.querySelector('label[for="q"]').hidden = false;
   apply();
+
+  // Reading times fill in as each fetch resolves.
+  for (const post of posts) {
+    fetchMinutes(post).then((n) => {
+      if (n != null) timeSetters.get(post.id)?.forEach((set) => set(n));
+    });
+  }
 }
 
 init();

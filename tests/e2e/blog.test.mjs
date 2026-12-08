@@ -66,6 +66,7 @@ test('blog rows: count, first year, heading', async () => {
   assert.equal(await rows(page).count(), posts.length);
   assert.equal((await page.locator('h1').innerText()).trim(), 'Writing');
   assert.equal((await page.locator('#post-list h2').first().innerText()).trim(), '2026');
+  await page.waitForFunction(() => document.querySelector('#post-list .list-row .post__time'));
   assert.match(await rows(page).first().innerText(), /min read/);
   await context.close();
 });
@@ -139,5 +140,19 @@ test('blog without JS: noscript links to the series', async () => {
   await page.goto(server.url + '/blog.html');
   const links = await page.locator('noscript a[href^="post.html?slug="]').count();
   assert.equal(links, 3);
+  assert.equal(await page.locator('input[type=search]').isVisible(), false);
+  assert.equal(await page.locator('label[for=q]').isVisible(), false);
+  assert.equal(await page.locator('#filters').isVisible(), false);
+  await context.close();
+});
+
+test('blog load failure: fallback text and series links', async () => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.route('**/data/posts/index.json', (route) => route.fulfill({ status: 500, body: 'no' }));
+  await page.goto(server.url + '/blog.html');
+  await page.getByText("Couldn't load the post list.").waitFor({ state: 'visible' });
+  assert.equal(await page.locator('#load-error a[href^="post.html?slug="]:visible').count(), 3);
+  assert.equal(await page.locator('input[type=search]').isVisible(), false);
   await context.close();
 });
