@@ -1,0 +1,151 @@
+import { loadJSONList, readingMinutes, seriesNav } from '../lib/content.js';
+import { renderMarkdown } from '../lib/markdown.js';
+
+const root = document.getElementById('post');
+const SUFFIX = ' · Samyak Jain';
+
+const el = (tag, className, text) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+};
+
+const link = (href, className, text) => {
+  const a = el('a', className, text);
+  a.setAttribute('href', href);
+  return a;
+};
+
+const postHref = (post) => `post.html?slug=${encodeURIComponent(post.slug)}`;
+
+function showNotFound() {
+  document.title = `Post not found${SUFFIX}`;
+  const back = link('blog.html', 'post__back', '← all writing');
+  const p = el('p', null, 'That link does not point to a post. ');
+  p.append(link('blog.html', null, 'Back to all writing'), '.');
+  root.replaceChildren(back, el('h1', null, 'Post not found'), p);
+}
+
+// Cover and body images get real dimensions so nothing jumps while loading.
+function measure(src) {
+  return new Promise((resolve) => {
+    const probe = new Image();
+    probe.onload = () => resolve({ w: probe.naturalWidth, h: probe.naturalHeight });
+    probe.onerror = () => resolve(null);
+    probe.src = src;
+  });
+}
+
+function sizeOnLoad(img) {
+  const apply = () => {
+    if (!img.naturalWidth) return;
+    img.setAttribute('width', img.naturalWidth);
+    img.setAttribute('height', img.naturalHeight);
+  };
+  if (img.complete) apply();
+  else img.addEventListener('load', apply, { once: true });
+  // Until the real size is known, a placeholder keeps the attributes present.
+  if (!img.hasAttribute('width')) {
+    img.setAttribute('width', '800');
+    img.setAttribute('height', '600');
+  }
+}
+
+// Posts often repeat the cover as their first image. Show it once.
+function stripLeadingMarkdown(md, image) {
+  let body = String(md).replace(/\r\n/g, '\n').replace(/^\s+/, '');
+  body = body.replace(/^# .*\n+/, ''); // the page h1 already shows the title
+  if (image) {
+    const first = body.match(/^!\[[^\]]*\]\(([^)]+)\)[ \t]*(\n+|$)/);
+    if (first && first[1].replace(/^\.?\//, '') === image.replace(/^\.?\//, '')) {
+      body = body.slice(first[0].length);
+    }
+  }
+  return body;
+}
+
+function buildSeriesNav(info) {
+  if (!info || (!info.prev && !info.next)) return null;
+  const nav = el('nav', 'post__series');
+  nav.setAttribute('aria-label', 'Series');
+  nav.append(el('p', 'post__series-label', `${info.series} · part ${info.part} of ${info.total}`));
+  const list = el('ul', 'post__series-links');
+  for (const [label, target] of [['Previous', info.prev], ['Next', info.next]]) {
+    if (!target) continue;
+    const li = el('li');
+    li.append(link(postHref(target), null, `${label}: ${target.title}`));
+    list.append(li);
+  }
+  nav.append(list);
+  return nav;
+}
+
+async function render(post, posts) {
+  const res = await fetch(post.contentFile);
+  if (!res.ok) throw new Error(`Failed to load ${post.contentFile}`);
+  const md = await res.text();
+  const info = seriesNav(posts, post);
+
+  document.title = `${post.title}${SUFFIX}`;
+  if (post.excerpt) {
+    document.querySelector('meta[name="description"]')?.setAttribute('content', post.excerpt);
+  }
+
+  const header = el('header', 'post__header');
+  header.append(link('blog.html', 'post__back', '← all writing'));
+  if (info) {
+    header.append(el('p', 'kicker post__series-line', `Part ${info.part} of ${info.total} · ${info.series}`));
+  }
+  header.append(el('h1', null, post.title));
+  const meta = [post.date, `${readingMinutes(md)} min read`];
+  if (post.tags?.length) meta.push(post.tags.join(', '));
+  header.append(el('p', 'post__meta', meta.join(' · ')));
+
+  const parts = [header];
+
+  if (post.image) {
+    const size = await measure(post.image);
+    if (size) {
+      const fig = el('figure', 'figure post__cover-wrap');
+      const img = el('img', 'post__cover');
+      img.src = post.image;
+      img.alt = '';
+      img.width = size.w;
+      img.height = size.h;
+      img.decoding = 'async';
+      fig.append(img);
+      parts.push(fig);
+    }
+  }
+
+  const prose = el('div', 'prose');
+  prose.innerHTML = renderMarkdown(stripLeadingMarkdown(md, post.image));
+  prose.querySelectorAll('img').forEach(sizeOnLoad);
+  parts.push(prose);
+
+  const nav = buildSeriesNav(info);
+  if (nav) parts.push(nav);
+
+  root.replaceChildren(...parts);
+}
+
+async function init() {
+  const key = new URLSearchParams(location.search).get('slug');
+  if (!key) return showNotFound();
+  let posts;
+  try {
+    posts = await loadJSONList('data/posts');
+  } catch {
+    return showNotFound();
+  }
+  const post = posts.find((p) => p.slug === key) ?? posts.find((p) => String(p.id) === key);
+  if (!post) return showNotFound();
+  try {
+    await render(post, posts);
+  } catch {
+    showNotFound();
+  }
+}
+
+init();
