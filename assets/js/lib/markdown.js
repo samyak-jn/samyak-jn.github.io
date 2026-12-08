@@ -38,7 +38,7 @@ const IMAGE_LINE = /^!\[([^\]]*)\]\(([^)]+)\)\s*$/;
 const QUOTE = /^>( |$)/;
 
 const isBlockStart = (line) =>
-  /^```/.test(line) || QUOTE.test(line) || /^#{1,3} /.test(line) || /^[-*] /.test(line) ||
+  /^```/.test(line) || QUOTE.test(line) || /^#{1,4} /.test(line) || /^[-*] /.test(line) ||
   /^\d+\. /.test(line) || IMAGE_LINE.test(line);
 
 export function renderMarkdown(md) {
@@ -69,7 +69,7 @@ export function renderMarkdown(md) {
       continue;
     }
 
-    const heading = line.match(/^(#{1,3}) (.*)$/);
+    const heading = line.match(/^(#{1,4}) (.*)$/);
     if (heading) {
       const level = heading[1].length;
       blocks.push(`<h${level}>${inline(heading[2])}</h${level}>`);
