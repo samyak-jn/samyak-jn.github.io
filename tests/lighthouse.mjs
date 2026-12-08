@@ -11,6 +11,7 @@ const PAGES = [
   '/blog.html',
   '/post.html?slug=koji-bodhi-pungi-field-guide',
   '/contact.html',
+  '/release-gate/index.html',
 ];
 const MIN = 95;
 

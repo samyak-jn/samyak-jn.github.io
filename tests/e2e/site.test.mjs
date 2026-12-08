@@ -9,6 +9,7 @@ const PAGES = [
   '/blog.html',
   '/post.html?slug=koji-bodhi-pungi-field-guide',
   '/contact.html',
+  '/release-gate/index.html',
 ];
 const NAV_LABELS = ['about', 'work', 'writing', 'talks', 'contact'];
 const PHONE = /\+91|\b\d{10}\b/;

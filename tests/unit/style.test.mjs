@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const SKIP = new Set(['release-gate', 'docs', 'node_modules', 'tests']);
+const SKIP = new Set(['docs', 'node_modules', 'tests']);
 
 function files(dir, ext) {
   const out = [];
@@ -44,4 +44,12 @@ test('no middle-dot joins or link arrows in served HTML or JS', () => {
     const m = text.match(GLYPHS);
     assert.equal(m, null, `${rel(f)} contains ${m?.[0]}`);
   }
+});
+
+// The release gate page is monochrome: its stylesheet sets no colour of its
+// own and uses only the shared tokens.
+test('release-gate.css uses token colours only', () => {
+  const text = readFileSync(path.join(root, 'assets/css/pages/release-gate.css'), 'utf8');
+  const m = text.match(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
+  assert.equal(m, null, `release-gate.css sets a colour: ${m?.[0]}`);
 });
