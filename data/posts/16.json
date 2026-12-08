@@ -3,6 +3,8 @@
   "title": "What is a compose? How Fedora turns packages into an OS",
   "date": "2026-12-09",
   "author": "Samyak Jain",
+  "series": "How Fedora ships",
+  "part": 2,
   "readTime": "8 min",
   "tags": [
     "fedora",

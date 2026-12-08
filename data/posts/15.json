@@ -3,6 +3,8 @@
   "title": "How a Fedora release is made: from Rawhide to a Tuesday",
   "date": "2026-12-09",
   "author": "Samyak Jain",
+  "series": "How Fedora ships",
+  "part": 1,
   "readTime": "8 min",
   "tags": [
     "fedora",

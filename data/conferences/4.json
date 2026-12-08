@@ -5,7 +5,11 @@
   "location": "Cork, Ireland",
   "date": "2023-08-07",
   "description": "Led Fedora Release Engineering booth and presented on 'Modern Release Processes for Linux Distributions'.",
-  "image": "assets/images/profile.jpg",
+  "image": null,
   "link": null,
-  "tags": ["Fedora", "Release Engineering", "Linux"]
+  "tags": [
+    "Fedora",
+    "Release Engineering",
+    "Linux"
+  ]
 }

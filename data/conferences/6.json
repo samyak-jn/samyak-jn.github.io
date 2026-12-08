@@ -5,7 +5,11 @@
   "location": "Goa, India",
   "date": "2022-12-10",
   "description": "Organized and presented at MiniDebConf, sharing experiences from GSoC and contributing to Debian packaging workshops.",
-  "image": "assets/images/profile.jpg",
+  "image": "assets/images/web/minidebconf-goa.jpg",
   "link": null,
-  "tags": ["Debian", "GSoC", "Workshop"]
+  "tags": [
+    "Debian",
+    "GSoC",
+    "Workshop"
+  ]
 }

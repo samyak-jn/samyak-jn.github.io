@@ -2,10 +2,15 @@
   "id": "3",
   "title": "All Things Open 2023",
   "type": "Presentation",
+  "hidden": true,
   "location": "Raleigh, NC, USA",
   "date": "2023-10-15",
   "description": "Spoke about 'Building Trust in Open Source Infrastructure' focusing on automation, process design, and community collaboration.",
-  "image": "assets/images/profile.jpg",
+  "image": null,
   "link": null,
-  "tags": ["Open Source", "Infrastructure", "Automation"]
+  "tags": [
+    "Open Source",
+    "Infrastructure",
+    "Automation"
+  ]
 }
