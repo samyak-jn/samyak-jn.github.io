@@ -184,6 +184,10 @@
   margin-bottom: 1.25rem;
 }
 
+.section__head > * {
+  min-width: 0;
+}
+
 .section__more {
   display: inline-flex;
   align-items: center;
@@ -381,6 +385,10 @@
   line-height: 1.7;
 }
 
+.prose > :first-child {
+  margin-top: 0;
+}
+
 .prose > * + * {
   margin-top: 1.25em;
 }
@@ -468,6 +476,7 @@
   --clay: #e08a5f;
   --link: #e08a5f;
   --clay-tint: #3a2a22;
+  --go: #6fbf8f;
   color-scheme: dark;
   background: var(--raised);
   color: var(--ink);
@@ -508,6 +517,10 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--graphite);
+}
+
+.site-footer__bar > * {
+  min-width: 0;
 }
 
 .site-footer__bar ul {

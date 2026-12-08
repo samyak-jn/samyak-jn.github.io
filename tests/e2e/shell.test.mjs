@@ -66,6 +66,18 @@ test('a stored theme beats the OS setting', async () => {
   await context.close();
 });
 
+test('an unknown stored theme is ignored (OS dark wins)', async () => {
+  const { context, page } = await open({ colorScheme: 'dark' });
+  await page.evaluate(() => localStorage.setItem('theme', 'blue'));
+  await page.reload();
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), undefined);
+  assert.equal(await bodyBg(page), 'rgb(21, 23, 26)');
+  assert.equal(await page.getAttribute('.theme-toggle', 'aria-label'), 'Switch to light theme');
+  await page.click('.theme-toggle');
+  assert.equal(await page.evaluate(() => localStorage.getItem('theme')), 'light');
+  await context.close();
+});
+
 test('toggle label matches the OS theme when nothing is stored', async () => {
   const { context, page } = await open({ colorScheme: 'dark' });
   assert.equal(await page.getAttribute('.theme-toggle', 'aria-label'), 'Switch to light theme');

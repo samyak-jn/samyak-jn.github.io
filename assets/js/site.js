@@ -3,8 +3,13 @@
 
 const root = document.documentElement;
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+const isTheme = (value) => value === 'light' || value === 'dark';
 
-const effectiveTheme = () => root.dataset.theme || (darkQuery.matches ? 'dark' : 'light');
+// The head script only applies "light" or "dark"; drop anything else
+// (the old site may have stored other values).
+if (!isTheme(root.dataset.theme)) delete root.dataset.theme;
+
+const effectiveTheme = () => (isTheme(root.dataset.theme) ? root.dataset.theme : darkQuery.matches ? 'dark' : 'light');
 
 function wireThemeToggle(button) {
   const sync = () => {
@@ -24,7 +29,8 @@ function wireThemeToggle(button) {
     sync();
   });
 
-  darkQuery.addEventListener('change', sync);
+  if (darkQuery.addEventListener) darkQuery.addEventListener('change', sync);
+  else if (darkQuery.addListener) darkQuery.addListener(sync);
   sync();
 }
 
@@ -46,6 +52,6 @@ function markCurrentNav() {
   }
 }
 
+markCurrentNav();
 const toggle = document.querySelector('.theme-toggle');
 if (toggle) wireThemeToggle(toggle);
-markCurrentNav();
