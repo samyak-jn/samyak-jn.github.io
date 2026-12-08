@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Post, phone, dark</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#e08a5f;text-underline-offset:3px}a:hover{color:#ece8e1}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 2100px; box-sizing: border-box; background: #15171a; color: #ece8e1; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 18px; line-height: 1.7">
+
+<header style="border-bottom: 1px solid #343a40; padding: 0 20px">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 56px">
+<a href="#" style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 500; color: #ece8e1; text-decoration: none">samyak-jn<span style="color: #e08a5f">.</span>com</a>
+<button type="button" aria-label="Switch to light theme" style="width: 44px; height: 44px; border: 1px solid #343a40; background: transparent; color: #ece8e1; font-size: 13px">◑</button>
+</div>
+</header>
+
+<article style="padding: 28px 20px 48px">
+<a href="#" style="display: inline-flex; align-items: center; min-height: 44px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; text-decoration: none">← all writing</a>
+<p style="margin: 8px 0 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 1.2px; line-height: 1.5; color: #b9b4ab">HOW FEDORA SHIPS · PART 1 OF 3</p>
+<h1 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.3px">How a Fedora release is made: from Rawhide to a Tuesday</h1>
+<p style="margin: 14px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.6; color: #b9b4ab">2026-12-09 · 8 min read · fedora, koji, bodhi</p>
+
+<figure style="margin: 28px 0; padding: 18px 16px; border: 1px solid #343a40; background: #1e2327">
+<figcaption style="margin: 0 0 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 1.2px; color: #b9b4ab">BETWEEN RAWHIDE AND A RELEASE</figcaption>
+<ol style="list-style: none; margin: 0; padding: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.4">
+<li style="display: flex; justify-content: space-between; gap: 12px; border: 1.5px solid #ece8e1; padding: 9px 12px"><b style="font-weight: 500">Mass rebuild</b><span style="color: #b9b4ab">new toolchain</span></li>
+<li aria-hidden="true" style="width: 1.5px; height: 10px; background: #ece8e1; margin-left: 20px"></li>
+<li style="display: flex; justify-content: space-between; gap: 12px; border: 1.5px solid #ece8e1; padding: 9px 12px"><b style="font-weight: 500">Branch</b><span style="color: #b9b4ab">Fxx forks</span></li>
+<li aria-hidden="true" style="width: 1.5px; height: 10px; background: #ece8e1; margin-left: 20px"></li>
+<li style="display: flex; justify-content: space-between; gap: 12px; border: 1.5px solid #ece8e1; padding: 9px 12px"><b style="font-weight: 500">Beta → Final freeze</b><span style="color: #b9b4ab">blockers only</span></li>
+<li aria-hidden="true" style="width: 1.5px; height: 10px; background: #ece8e1; margin-left: 20px"></li>
+<li style="display: flex; justify-content: space-between; gap: 12px; border: 1.5px solid #e08a5f; background: #3a2a22; padding: 9px 12px"><b style="font-weight: 500; color: #e08a5f">Go / No-Go</b><span style="color: #ece8e1">slip a week?</span></li>
+<li aria-hidden="true" style="width: 1.5px; height: 10px; background: #ece8e1; margin-left: 20px"></li>
+<li style="display: flex; justify-content: space-between; gap: 12px; border: 1.5px solid #ece8e1; padding: 9px 12px"><b style="font-weight: 500">GA</b><span style="color: #6fbf8f">✓ shipped</span></li>
+</ol>
+</figure>
+
+<p style="margin: 0 0 20px">If you only have a minute: Fedora is developed on a branch called Rawhide that never stops moving. Twice a year we take a snapshot of it, cut it loose, slow it down with freezes and testing, and when release engineering, QA and FESCo all say "Go", it ships on a Tuesday.</p>
+<p style="margin: 0 0 32px">That's the whole thing. The rest of this post is what actually happens in between.</p>
+
+<h2 style="margin: 0 0 12px; font-size: 23px; line-height: 1.3; font-weight: 600">A train line that never stops</h2>
+<p style="margin: 0 0 20px">Think of Rawhide as a train line that runs all the time. Every morning a job builds a fresh compose of Rawhide (a full, installable snapshot; I wrote about <a href="#">what a compose is</a> separately).</p>
+<pre style="margin: 0 0 24px; padding: 14px; background: #1e2327; border: 1px solid #343a40; overflow-x: auto; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.6; color: #ece8e1"><code>$ koji list-tagged f45 --latest \
+    | head -n 3
+[code block sample: real output here]</code></pre>
+<p style="margin: 0 0 20px">Rawhide is great if you want the newest everything. It's not something you hand to someone who just wants their laptop to work.</p>
+
+<nav aria-label="Series" style="margin-top: 40px; border-top: 3px solid #ece8e1; padding-top: 14px">
+<p style="margin: 0 0 4px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #b9b4ab">NEXT IN THE SERIES · 2 OF 3</p>
+<a href="#" style="display: block; font-size: 19px; line-height: 1.35; font-weight: 600; color: #ece8e1; text-decoration: none">What is a compose? How Fedora turns packages into an OS →</a>
+</nav>
+</article>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2100}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

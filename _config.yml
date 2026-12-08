@@ -1,0 +1,1 @@
+exclude: [docs, tests, node_modules, README.md, COMMIT_GUIDE.md, .travis.yml]
