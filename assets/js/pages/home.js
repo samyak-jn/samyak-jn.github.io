@@ -1,7 +1,7 @@
 // Home page: replace the static talks fallback with the newest five events.
 // If the data cannot be loaded, the fallback link to about.html stays.
 
-import { loadJSONList, talkLabel } from '../lib/content.js';
+import { loadJSONList, readingMinutes, talkLabel } from '../lib/content.js';
 
 const LIMIT = 5;
 
@@ -31,4 +31,25 @@ async function renderTalks() {
   }
 }
 
+// The static markup shows "Part N". Add reading minutes once they are computed.
+async function renderSeriesMinutes() {
+  const links = document.querySelectorAll('.series__link[href*="slug="]');
+  if (!links.length) return;
+  try {
+    const posts = await loadJSONList('data/posts');
+    await Promise.all([...links].map(async (a) => {
+      const slug = new URL(a.href).searchParams.get('slug');
+      const post = posts.find((p) => p.slug === slug);
+      const meta = a.querySelector('.series__meta');
+      if (!post?.contentFile || !meta) return;
+      const res = await fetch(post.contentFile);
+      if (!res.ok) return;
+      meta.textContent = `${meta.textContent.trim()} · ${readingMinutes(await res.text())} min`;
+    }));
+  } catch {
+    // Keep the static "Part N" labels.
+  }
+}
+
 renderTalks();
+renderSeriesMinutes();
