@@ -1,0 +1,19 @@
+{
+  "id": "15",
+  "title": "How a Fedora release is made: from Rawhide to a Tuesday",
+  "date": "2026-12-09",
+  "author": "Samyak Jain",
+  "readTime": "8 min",
+  "tags": [
+    "fedora",
+    "release-engineering",
+    "rawhide",
+    "koji",
+    "bodhi"
+  ],
+  "image": "assets/images/releng-series/release-path.png",
+  "excerpt": "Rawhide never stops moving. Here's how we cut a release from it: mass rebuild, branching, freezes, blockers, Go/No-Go, and why it ships on a Tuesday.",
+  "contentType": "markdown",
+  "contentFile": "data/posts/15.md",
+  "slug": "how-a-fedora-release-is-made"
+}

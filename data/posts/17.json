@@ -1,0 +1,19 @@
+{
+  "id": "17",
+  "title": "Koji, Bodhi and Pungi: a field guide",
+  "date": "2026-12-09",
+  "author": "Samyak Jain",
+  "readTime": "8 min",
+  "tags": [
+    "fedora",
+    "release-engineering",
+    "koji",
+    "bodhi",
+    "pungi"
+  ],
+  "image": "assets/images/releng-series/package-journey.png",
+  "excerpt": "Three tools, three questions: is it built, is it ready, is it shipped? Following one package from a git push to your dnf upgrade.",
+  "contentType": "markdown",
+  "contentFile": "data/posts/17.md",
+  "slug": "koji-bodhi-pungi-field-guide"
+}

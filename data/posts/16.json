@@ -1,0 +1,19 @@
+{
+  "id": "16",
+  "title": "What is a compose? How Fedora turns packages into an OS",
+  "date": "2026-12-09",
+  "author": "Samyak Jain",
+  "readTime": "8 min",
+  "tags": [
+    "fedora",
+    "release-engineering",
+    "pungi",
+    "koji",
+    "compose"
+  ],
+  "image": "assets/images/releng-series/compose-phases.png",
+  "excerpt": "Around 23K packages built in Koji aren't something you can install. A compose is the step that turns them into repositories, an installer, images and ISOs.",
+  "contentType": "markdown",
+  "contentFile": "data/posts/16.md",
+  "slug": "what-is-a-fedora-compose"
+}
