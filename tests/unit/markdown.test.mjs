@@ -31,6 +31,12 @@ test('lists and headings', () => {
   const out = renderMarkdown('## T\n\n1. a\n2. b\n\n- c');
   assert.ok(out.includes('<h2>T</h2>') && out.includes('<ol><li>a</li><li>b</li></ol>') && out.includes('<ul><li>c</li></ul>'));
 });
+test('blockquotes', () => {
+  assert.ok(renderMarkdown('> a *b*\n> c').includes('<blockquote><p>a <em>b</em> c</p></blockquote>'));
+  const out = renderMarkdown(readFileSync(new URL('../../data/posts/5.md', import.meta.url), 'utf8'));
+  assert.ok(out.includes('<blockquote>'));
+  assert.ok(!out.includes('&gt; '));
+});
 test('real post 17', () => {
   const out = renderMarkdown(readFileSync(new URL('../../data/posts/17.md', import.meta.url), 'utf8'));
   assert.ok(out.includes('<h2'));

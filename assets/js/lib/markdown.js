@@ -35,8 +35,10 @@ const inline = (raw) => {
 
 const IMAGE_LINE = /^!\[([^\]]*)\]\(([^)]+)\)\s*$/;
 
+const QUOTE = /^>( |$)/;
+
 const isBlockStart = (line) =>
-  /^```/.test(line) || /^#{1,3} /.test(line) || /^[-*] /.test(line) ||
+  /^```/.test(line) || QUOTE.test(line) || /^#{1,3} /.test(line) || /^[-*] /.test(line) ||
   /^\d+\. /.test(line) || IMAGE_LINE.test(line);
 
 export function renderMarkdown(md) {
@@ -54,6 +56,16 @@ export function renderMarkdown(md) {
       while (i < lines.length && !/^```/.test(lines[i])) { code.push(lines[i]); i++; }
       i++;
       blocks.push(`<pre tabindex="0"><code>${escapeHtml(code.join('\n'))}</code></pre>`);
+      continue;
+    }
+
+    if (QUOTE.test(line)) {
+      const quote = [];
+      while (i < lines.length && QUOTE.test(lines[i])) {
+        quote.push(inline(lines[i].replace(QUOTE, '')));
+        i++;
+      }
+      blocks.push(`<blockquote><p>${quote.join(' ')}</p></blockquote>`);
       continue;
     }
 
