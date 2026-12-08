@@ -126,7 +126,9 @@ test('e2e: blog zero results and clear', async () => {
   assert.equal(await page.locator('#post-list h2:visible').count(), 0);
   assert.equal(await page.locator('.series:visible').count(), 0);
   await page.getByText('No posts match.').waitFor({ state: 'visible' });
-  await page.getByRole('button', { name: 'Clear' }).click();
+  assert.equal(await page.locator('[role=status]').innerText(), 'No posts match.');
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  assert.equal(await page.locator('[role=status]').innerText(), `${posts.filter((p) => !p.hidden).length} posts`);
   assert.equal(await visibleRows(page).count(), posts.length);
   assert.equal(await page.locator('input[type=search]').inputValue(), '');
   assert.equal(await page.locator('.filters button[aria-pressed=true]').innerText(), 'All');
@@ -152,6 +154,7 @@ test('blog load failure: fallback text and series links', async () => {
   await page.route('**/data/posts/index.json', (route) => route.fulfill({ status: 500, body: 'no' }));
   await page.goto(server.url + '/blog.html');
   await page.getByText("Couldn't load the post list.").waitFor({ state: 'visible' });
+  assert.equal(await page.getAttribute('#load-error', 'role'), 'alert');
   assert.equal(await page.locator('#load-error a[href^="post.html?slug="]:visible').count(), 3);
   assert.equal(await page.locator('input[type=search]').isVisible(), false);
   await context.close();

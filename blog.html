@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">
 <title>Writing | Samyak Jain</title>
 <meta name="description" content="Samyak Jain's writing on Fedora release engineering, Debian and open source.">
 <script>(()=>{try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})()</script>
@@ -11,6 +13,7 @@
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/pages/blog.css">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/IBMPlexSans-Regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/IBMPlexSans-SemiBold.woff2" crossorigin>
 <script type="module" src="assets/js/site.js"></script>
 <script type="module" src="assets/js/pages/blog.js"></script>
 </head>
@@ -36,7 +39,7 @@
     <h1>Writing</h1>
     <p class="blog-top__lede">Fedora release engineering, open source, and the occasional conference story.</p>
     <label hidden class="blog-search__label" for="q">Search posts</label>
-    <input hidden id="q" class="blog-search" type="search" placeholder="koji, compose, gsoc…" autocomplete="off">
+    <input hidden id="q" name="q" class="blog-search" type="search" aria-controls="post-list" enterkeyhint="search" spellcheck="false" placeholder="koji, compose, gsoc…" autocomplete="off">
     <div hidden class="filters" id="filters" role="group" aria-label="Filter by tag"></div>
   </section>
 
@@ -44,7 +47,7 @@
     <p class="blog-noscript">The post list needs JavaScript. The series “How Fedora ships”: <a href="post.html?slug=how-a-fedora-release-is-made">part 1</a>, <a href="post.html?slug=what-is-a-fedora-compose">part 2</a>, <a href="post.html?slug=koji-bodhi-pungi-field-guide">part 3</a>.</p>
   </noscript>
 
-  <div class="blog-noscript" id="load-error" hidden>
+  <div class="blog-noscript" id="load-error" role="alert" hidden>
     <p>Couldn't load the post list. The series “How Fedora ships”: <a href="post.html?slug=how-a-fedora-release-is-made">part 1</a>, <a href="post.html?slug=what-is-a-fedora-compose">part 2</a>, <a href="post.html?slug=koji-bodhi-pungi-field-guide">part 3</a>.</p>
   </div>
 
@@ -56,11 +59,12 @@
     </div>
   </section>
 
+  <p class="blog-count" id="result-count" role="status" aria-live="polite"></p>
+
   <div id="post-list"></div>
 
   <div class="blog-empty" id="empty" hidden>
-    <p>No posts match.</p>
-    <button type="button" class="btn" id="clear">Clear</button>
+    <button type="button" class="btn" id="clear">Clear filters</button>
   </div>
 </main>
 

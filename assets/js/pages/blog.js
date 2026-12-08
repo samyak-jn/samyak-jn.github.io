@@ -114,6 +114,10 @@ async function init() {
     }
     seriesEl.hidden = ![...seriesItems].some((li) => !li.hidden);
     $('empty').hidden = shown > 0;
+    const total = entries.filter((e) => e.row).length;
+    $('result-count').textContent = shown === 0
+      ? 'No posts match.'
+      : shown === total ? `${total} posts` : `${shown} of ${total} posts`;
   }
 
   $('q').addEventListener('input', (e) => { state.query = e.target.value; apply(); });

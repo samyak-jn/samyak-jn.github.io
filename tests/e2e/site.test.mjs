@@ -118,6 +118,14 @@ test('site: every same-origin link on every page resolves to 200', async () => {
   assert.deepEqual(bad, []);
 });
 
+test('site: every page has light and dark theme-color metas', async () => {
+  for (const url of [...PAGES, '/portfolio.html']) {
+    const html = await (await fetch(server.url + url)).text();
+    assert.match(html, /<meta name="theme-color" content="#ffffff" media="\(prefers-color-scheme: light\)">/, url);
+    assert.match(html, /<meta name="theme-color" content="#101010" media="\(prefers-color-scheme: dark\)">/, url);
+  }
+});
+
 test('site: portfolio.html is served and redirects to the home work section', async () => {
   const html = await (await fetch(server.url + '/portfolio.html')).text();
   assert.match(html, /url=index\.html#work/);

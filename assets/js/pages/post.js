@@ -29,6 +29,12 @@ const postHref = (post) => `post.html?slug=${encodeURIComponent(post.slug)}`;
 
 function showNotFound() {
   document.title = `Post not found${SUFFIX}`;
+  if (!document.querySelector('meta[name="robots"]')) {
+    const robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex';
+    document.head.append(robots);
+  }
   const back = link('blog.html', 'post__back', 'All writing');
   const p = el('p', null, 'That link does not point to a post. ');
   p.append(link('blog.html', null, 'Back to all writing'), '.');
@@ -143,7 +149,9 @@ async function render(post, posts) {
 }
 
 async function init() {
-  root.replaceChildren(el('p', null, 'Loading post…'));
+  const loading = el('p', null, 'Loading post…');
+  loading.setAttribute('role', 'status');
+  root.replaceChildren(loading);
   const params = new URLSearchParams(location.search);
   const key = params.get('slug') ?? params.get('id');
   if (!key) return showNotFound();

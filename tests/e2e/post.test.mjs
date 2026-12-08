@@ -37,6 +37,7 @@ test('series post: title, part line, previous link, head metadata', async () => 
   assert.equal(await page.title(), 'Koji, Bodhi and Pungi: a field guide | Samyak Jain');
   assert.match(await page.getAttribute('meta[name="description"]', 'content'), /Three tools, three questions/);
   assert.equal(await page.locator('main a.post__back[href="blog.html"]').count(), 1);
+  assert.equal(await page.locator('meta[name="robots"]').count(), 0);
   await context.close();
 });
 
@@ -95,6 +96,7 @@ test('unknown or missing slug shows not-found with a way back', async () => {
     assert.equal(await page.textContent('main h1'), 'Post not found', query);
     assert.ok((await page.locator('main a[href="blog.html"]').count()) > 0, query);
     assert.equal(await page.getByText('Loading post…').count(), 0, query);
+    assert.equal(await page.locator('meta[name="robots"][content="noindex"]').count(), 1, query);
     await context.close();
   }
 });

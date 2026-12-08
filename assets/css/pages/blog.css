@@ -139,8 +139,15 @@
   color: var(--graphite);
 }
 
-.blog-empty { padding: 2rem 0 3rem; }
-.blog-empty p { margin: 0 0 1rem; }
+.blog-count {
+  margin: 1.5rem 0 0;
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--graphite);
+}
+.blog-count:empty { display: none; }
+
+.blog-empty { padding: 0 0 3rem; }
 
 @media (max-width: 640px) {
   .series__body { flex-direction: column; }
