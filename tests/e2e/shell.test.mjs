@@ -167,6 +167,29 @@ test('footer: dark block in light theme, plain variant on paper', async () => {
   await context.close();
 });
 
+test('.wrap--read works on its own: centred, padded, capped', async () => {
+  const { context, page } = await open({ viewport: { width: 1440, height: 900 } });
+  const read = async () =>
+    page.evaluate(() => {
+      const el = document.createElement('main');
+      el.className = 'wrap--read';
+      el.textContent = 'x';
+      document.body.append(el);
+      const cs = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      const out = { pad: cs.paddingLeft, left: r.left, right: innerWidth - r.right, width: r.width };
+      el.remove();
+      return out;
+    });
+  const wide = await read();
+  assert.equal(wide.pad, '32px');
+  assert.ok(Math.abs(wide.left - wide.right) < 1, `not centred: ${JSON.stringify(wide)}`);
+  assert.ok(wide.width < 900, `not capped: ${wide.width}`);
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.equal((await read()).pad, '20px');
+  await context.close();
+});
+
 test('without JS the nav links are visible', async () => {
   const { context, page } = await open({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const links = page.locator('.site-nav nav a');
