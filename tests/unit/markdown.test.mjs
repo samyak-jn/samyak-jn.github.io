@@ -59,3 +59,11 @@ test('real post 17', () => {
   assert.ok(out.includes('<h2'));
   assert.doesNotMatch(out, /style=/);
 });
+test('no post leaks raw div or img markup', () => {
+  const dir = new URL('../../data/posts/', import.meta.url);
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.md'))) {
+    const out = renderMarkdown(readFileSync(new URL(f, dir), 'utf8'));
+    assert.doesNotMatch(out, /&lt;div/, f);
+    assert.doesNotMatch(out, /&lt;img/, f);
+  }
+});
