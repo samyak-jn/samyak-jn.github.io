@@ -1,0 +1,117 @@
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import { startServer } from '../serve.mjs';
+
+let server;
+let browser;
+let posts;
+
+before(async () => {
+  server = await startServer();
+  browser = await chromium.launch();
+  const ids = JSON.parse(await readFile(new URL('../../data/posts/index.json', import.meta.url), 'utf8'));
+  posts = await Promise.all(ids.map(async (id) =>
+    JSON.parse(await readFile(new URL(`../../data/posts/${id}.json`, import.meta.url), 'utf8'))));
+});
+
+after(async () => {
+  await browser?.close();
+  await server?.close();
+});
+
+async function open(options = {}) {
+  const context = await browser.newContext(options);
+  const page = await context.newPage();
+  const response = await page.goto(server.url + '/blog.html');
+  assert.equal(response.status(), 200);
+  await page.waitForSelector('#post-list .list-row');
+  return { context, page };
+}
+
+const rows = (page) => page.locator('#post-list .list-row');
+const visibleRows = (page) => page.locator('#post-list .list-row:visible');
+
+for (const width of [390, 1440]) {
+  test(`blog ${width}px: no horizontal scroll and axe clean`, async () => {
+    const { context, page } = await open({ viewport: { width, height: 900 } });
+    const m = await page.evaluate(() => ({ s: document.documentElement.scrollWidth, w: window.innerWidth }));
+    assert.ok(m.s <= m.w, `scrollWidth ${m.s} > ${m.w}`);
+    const results = await new AxeBuilder({ page }).analyze();
+    assert.deepEqual(results.violations.map((v) => v.id), []);
+    await context.close();
+  });
+}
+
+test('blog 390px: filter buttons wrap and are at least 44px tall', async () => {
+  const { context, page } = await open({ viewport: { width: 390, height: 900 } });
+  const buttons = page.locator('.filters button');
+  const n = await buttons.count();
+  assert.ok(n > 3);
+  const tops = new Set();
+  for (let i = 0; i < n; i++) {
+    const box = await buttons.nth(i).boundingBox();
+    assert.ok(box.height >= 44, `button ${i} height ${box.height}`);
+    assert.ok(box.x >= 0 && box.x + box.width <= 390, `button ${i} outside viewport`);
+    tops.add(Math.round(box.y));
+  }
+  assert.ok(tops.size > 1, 'filters should wrap onto several lines');
+  await context.close();
+});
+
+test('blog rows: count, first year, heading', async () => {
+  const { context, page } = await open();
+  assert.equal(await rows(page).count(), posts.length);
+  assert.equal((await page.locator('h1').innerText()).trim(), 'Writing');
+  assert.equal((await page.locator('#post-list h2').first().innerText()).trim(), '2026');
+  assert.match(await rows(page).first().innerText(), /min read/);
+  await context.close();
+});
+
+test('blog search matches title or excerpt, case-insensitive', async () => {
+  const { context, page } = await open();
+  await page.fill('input[type=search]', 'Compose');
+  const expected = posts.filter((p) => `${p.title} ${p.excerpt}`.toLowerCase().includes('compose')).length;
+  assert.ok(expected > 0);
+  assert.equal(await visibleRows(page).count(), expected);
+  const texts = await visibleRows(page).allInnerTexts();
+  for (const t of texts) assert.ok(t.toLowerCase().includes('compose'), t);
+  await context.close();
+});
+
+test('blog tag filter: fedora', async () => {
+  const { context, page } = await open();
+  const btn = page.locator('.filters button', { hasText: /^fedora$/ });
+  await btn.click();
+  assert.equal(await btn.getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('.filters button[aria-pressed=true]').count(), 1);
+  const expected = posts.filter((p) => p.tags.includes('fedora')).length;
+  assert.equal(await visibleRows(page).count(), expected);
+  await context.close();
+});
+
+test('e2e: blog zero results and clear', async () => {
+  const { context, page } = await open();
+  await page.fill('input[type=search]', 'zzzz');
+  assert.equal(await visibleRows(page).count(), 0);
+  assert.equal(await page.locator('#post-list h2:visible').count(), 0);
+  assert.equal(await page.locator('.series:visible').count(), 0);
+  await page.getByText('No posts match.').waitFor({ state: 'visible' });
+  await page.getByRole('button', { name: 'Clear' }).click();
+  assert.equal(await visibleRows(page).count(), posts.length);
+  assert.equal(await page.locator('input[type=search]').inputValue(), '');
+  assert.equal(await page.locator('.filters button[aria-pressed=true]').innerText(), 'All');
+  assert.ok(await page.locator('.series:visible').count() > 0);
+  await context.close();
+});
+
+test('blog without JS: noscript links to the series', async () => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(server.url + '/blog.html');
+  const links = await page.locator('noscript a[href^="post.html?slug="]').count();
+  assert.equal(links, 3);
+  await context.close();
+});
