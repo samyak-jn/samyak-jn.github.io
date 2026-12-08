@@ -27,15 +27,8 @@ function showNotFound() {
   root.replaceChildren(back, el('h1', null, 'Post not found'), p);
 }
 
-// Cover and body images get real dimensions so nothing jumps while loading.
-function measure(src) {
-  return new Promise((resolve) => {
-    const probe = new Image();
-    probe.onload = () => resolve({ w: probe.naturalWidth, h: probe.naturalHeight });
-    probe.onerror = () => resolve(null);
-    probe.src = src;
-  });
-}
+// The series covers are all 1080x1350; other covers get their size on load.
+const KNOWN_SIZES = { 'assets/images/releng-series/': [1080, 1350] };
 
 function sizeOnLoad(img) {
   const apply = () => {
@@ -53,9 +46,12 @@ function sizeOnLoad(img) {
 }
 
 // Posts often repeat the cover as their first image. Show it once.
-function stripLeadingMarkdown(md, image) {
+function stripLeadingMarkdown(md, image, title) {
   let body = String(md).replace(/\r\n/g, '\n').replace(/^\s+/, '');
-  body = body.replace(/^# .*\n+/, ''); // the page h1 already shows the title
+  const heading = body.match(/^# (.*)\n+/);
+  if (heading && heading[1].trim().toLowerCase() === String(title).trim().toLowerCase()) {
+    body = body.slice(heading[0].length); // the page h1 already shows the title
+  }
   if (image) {
     const first = body.match(/^!\[[^\]]*\]\(([^)]+)\)[ \t]*(\n+|$)/);
     if (first && first[1].replace(/^\.?\//, '') === image.replace(/^\.?\//, '')) {
@@ -105,22 +101,24 @@ async function render(post, posts) {
   const parts = [header];
 
   if (post.image) {
-    const size = await measure(post.image);
-    if (size) {
-      const fig = el('figure', 'figure post__cover-wrap');
-      const img = el('img', 'post__cover');
-      img.src = post.image;
-      img.alt = '';
-      img.width = size.w;
-      img.height = size.h;
-      img.decoding = 'async';
-      fig.append(img);
-      parts.push(fig);
+    const fig = el('figure', 'figure post__cover-wrap');
+    const img = el('img', 'post__cover');
+    img.src = post.image;
+    img.alt = '';
+    img.decoding = 'async';
+    const known = Object.entries(KNOWN_SIZES).find(([dir]) => post.image.startsWith(dir));
+    if (known) {
+      img.width = known[1][0];
+      img.height = known[1][1];
+    } else {
+      sizeOnLoad(img);
     }
+    fig.append(img);
+    parts.push(fig);
   }
 
   const prose = el('div', 'prose');
-  prose.innerHTML = renderMarkdown(stripLeadingMarkdown(md, post.image));
+  prose.innerHTML = renderMarkdown(stripLeadingMarkdown(md, post.image, post.title));
   prose.querySelectorAll('img').forEach(sizeOnLoad);
   parts.push(prose);
 

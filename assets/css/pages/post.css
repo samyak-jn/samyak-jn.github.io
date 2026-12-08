@@ -44,8 +44,8 @@
 
 .post__cover {
   display: block;
-  width: 100%;
-  max-width: 28rem;
+  width: auto;
+  max-width: min(100%, 28rem);
   height: auto;
   object-fit: contain;
   border: 1px solid var(--rule);
