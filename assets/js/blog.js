@@ -334,35 +334,84 @@ class BlogManager {
   }
 
   formatContent(content) {
-    // Simple markdown to HTML converter
-    let html = content
-      // Headers
-      .replace(/^### (.*$)/gim, '<h3>$1</h3>')
-      .replace(/^## (.*$)/gim, '<h2>$1</h2>')
-      .replace(/^# (.*$)/gim, '<h1>$1</h1>')
-      // Bold
-      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-      // Italic
-      .replace(/\*(.*?)\*/g, '<em>$1</em>')
-      // Code blocks
-      .replace(/```(\w+)?\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>')
-      // Inline code
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
-      // Links
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
-      // Line breaks
-      .replace(/\n\n/g, '</p><p>')
-      .replace(/\n/g, '<br>');
-    
-    // Wrap in paragraphs
-    html = '<p>' + html + '</p>';
-    
-    // Clean up empty paragraphs
-    html = html.replace(/<p><\/p>/g, '');
-    html = html.replace(/<p>(<h[1-6]>)/g, '$1');
-    html = html.replace(/(<\/h[1-6]>)<\/p>/g, '$1');
-    
-    return html;
+    // Small markdown to HTML converter: headings, paragraphs, lists,
+    // images, fenced code, inline code, bold, italic and links.
+    const escapeHtml = (s) => s
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+    const inline = (text) => {
+      const codes = [];
+      let out = text.replace(/`([^`]+)`/g, (m, code) => {
+        codes.push(`<code>${escapeHtml(code)}</code>`);
+        return `\u0000${codes.length - 1}\u0000`;
+      });
+      out = out
+        .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" loading="lazy" style="max-width: 100%; height: auto;">')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+      return out.replace(/\u0000(\d+)\u0000/g, (m, i) => codes[Number(i)]);
+    };
+
+    const lines = content.replace(/\r\n/g, '\n').split('\n');
+    const blocks = [];
+    let i = 0;
+    const isBlockStart = (line) =>
+      /^```/.test(line) || /^#{1,3} /.test(line) || /^[-*] /.test(line) ||
+      /^\d+\. /.test(line) || /^!\[[^\]]*\]\([^)]+\)\s*$/.test(line);
+
+    while (i < lines.length) {
+      const line = lines[i];
+      if (line.trim() === '') { i++; continue; }
+
+      if (/^```/.test(line)) {
+        const code = [];
+        i++;
+        while (i < lines.length && !/^```/.test(lines[i])) { code.push(lines[i]); i++; }
+        i++;
+        blocks.push(`<pre><code>${escapeHtml(code.join('\n'))}</code></pre>`);
+        continue;
+      }
+
+      const heading = line.match(/^(#{1,3}) (.*)$/);
+      if (heading) {
+        const level = heading[1].length;
+        blocks.push(`<h${level}>${inline(heading[2])}</h${level}>`);
+        i++;
+        continue;
+      }
+
+      const image = line.match(/^!\[([^\]]*)\]\(([^)]+)\)\s*$/);
+      if (image) {
+        blocks.push(`<figure class="post-figure" style="margin: 2rem 0;"><img src="${image[2]}" alt="${image[1]}" loading="lazy" style="width: 100%; max-width: 540px; height: auto; display: block; margin: 0 auto;"></figure>`);
+        i++;
+        continue;
+      }
+
+      if (/^[-*] /.test(line) || /^\d+\. /.test(line)) {
+        const ordered = /^\d+\. /.test(line);
+        const marker = ordered ? /^\d+\. / : /^[-*] /;
+        const items = [];
+        while (i < lines.length && marker.test(lines[i])) {
+          items.push(`<li>${inline(lines[i].replace(marker, ''))}</li>`);
+          i++;
+        }
+        const tag = ordered ? 'ol' : 'ul';
+        blocks.push(`<${tag}>${items.join('')}</${tag}>`);
+        continue;
+      }
+
+      const para = [];
+      while (i < lines.length && lines[i].trim() !== '' && (para.length === 0 || !isBlockStart(lines[i]))) {
+        para.push(inline(lines[i]));
+        i++;
+      }
+      blocks.push(`<p>${para.join('<br>')}</p>`);
+    }
+
+    return blocks.join('\n');
   }
 
   highlightCode() {
