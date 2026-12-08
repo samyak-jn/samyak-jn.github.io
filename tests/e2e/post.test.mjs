@@ -109,3 +109,11 @@ test('axe is clean in both themes', async () => {
     await context.close();
   }
 });
+
+test('without JS the page shows the noscript message and no loading text', async () => {
+  const { context, page } = await open(`?slug=${SLUG}`, { javaScriptEnabled: false });
+  const text = await page.textContent('main');
+  assert.match(text, /This page needs JavaScript to show the post/);
+  assert.doesNotMatch(text, /Loading/);
+  await context.close();
+});

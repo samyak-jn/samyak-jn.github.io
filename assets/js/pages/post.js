@@ -131,6 +131,7 @@ async function render(post, posts) {
 }
 
 async function init() {
+  root.replaceChildren(el('p', null, 'Loading post…'));
   const key = new URLSearchParams(location.search).get('slug');
   if (!key) return showNotFound();
   let posts;
