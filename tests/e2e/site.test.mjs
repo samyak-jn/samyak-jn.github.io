@@ -159,7 +159,7 @@ test('e2e: theme follows OS and persists', async () => {
   const page = await context.newPage();
   await page.goto(server.url + '/index.html', { waitUntil: 'domcontentloaded' });
   let rgb = await pixel(page);
-  assert.ok(near(rgb, [21, 23, 26]), `first frame under dark OS should be dark, got ${rgb}`);
+  assert.ok(near(rgb, [16, 16, 16]), `first frame under dark OS should be dark, got ${rgb}`);
   await page.waitForLoadState('load');
   assert.equal(await page.evaluate(() => localStorage.getItem('theme')), null);
 
@@ -167,7 +167,7 @@ test('e2e: theme follows OS and persists', async () => {
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light');
   await page.reload({ waitUntil: 'domcontentloaded' });
   rgb = await pixel(page);
-  assert.ok(near(rgb, [246, 243, 238]), `stored light beats dark OS, got ${rgb}`);
+  assert.ok(near(rgb, [255, 255, 255]), `stored light beats dark OS, got ${rgb}`);
   assert.equal(await page.evaluate(() => localStorage.getItem('theme')), 'light');
   await context.close();
 });

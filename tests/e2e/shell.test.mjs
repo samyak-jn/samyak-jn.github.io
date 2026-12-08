@@ -50,7 +50,7 @@ test('390px: no horizontal scroll and 44x44 tap targets in nav and footer', asyn
 });
 
 test('body background follows the OS colour scheme', async () => {
-  for (const [colorScheme, expected] of [['dark', 'rgb(21, 23, 26)'], ['light', 'rgb(246, 243, 238)']]) {
+  for (const [colorScheme, expected] of [['dark', 'rgb(16, 16, 16)'], ['light', 'rgb(255, 255, 255)']]) {
     const { context, page } = await open({ colorScheme });
     assert.equal(await bodyBg(page), expected, colorScheme);
     await context.close();
@@ -61,7 +61,7 @@ test('a stored theme beats the OS setting', async () => {
   const { context, page } = await open({ colorScheme: 'dark' });
   await page.evaluate(() => localStorage.setItem('theme', 'light'));
   await page.reload();
-  assert.equal(await bodyBg(page), 'rgb(246, 243, 238)');
+  assert.equal(await bodyBg(page), 'rgb(255, 255, 255)');
   assert.equal(await page.getAttribute('.theme-toggle', 'aria-label'), 'Switch to dark theme');
   await context.close();
 });
@@ -71,7 +71,7 @@ test('an unknown stored theme is ignored (OS dark wins)', async () => {
   await page.evaluate(() => localStorage.setItem('theme', 'blue'));
   await page.reload();
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), undefined);
-  assert.equal(await bodyBg(page), 'rgb(21, 23, 26)');
+  assert.equal(await bodyBg(page), 'rgb(16, 16, 16)');
   assert.equal(await page.getAttribute('.theme-toggle', 'aria-label'), 'Switch to light theme');
   await page.click('.theme-toggle');
   assert.equal(await page.evaluate(() => localStorage.getItem('theme')), 'light');
@@ -94,7 +94,7 @@ test('toggle flips the theme and the choice survives a reload', async () => {
   await page.reload();
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
   assert.equal(await page.evaluate(() => localStorage.getItem('theme')), 'dark');
-  assert.equal(await bodyBg(page), 'rgb(21, 23, 26)');
+  assert.equal(await bodyBg(page), 'rgb(16, 16, 16)');
   await page.click('.theme-toggle');
   await page.reload();
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light');
@@ -172,9 +172,9 @@ test('footer: dark block in light theme, plain variant on paper', async () => {
       const bar = getComputedStyle(document.querySelector('.site-footer__bar'));
       return { bg: getComputedStyle(f).backgroundColor, color: getComputedStyle(f).color, rule: bar.borderTopColor };
     });
-  assert.deepEqual(await style(), { bg: 'rgb(30, 35, 39)', color: 'rgb(236, 232, 225)', rule: 'rgb(52, 58, 64)' });
+  assert.deepEqual(await style(), { bg: 'rgb(27, 27, 27)', color: 'rgb(240, 240, 240)', rule: 'rgb(46, 46, 46)' });
   await page.evaluate(() => document.querySelector('.site-footer').classList.add('site-footer--plain'));
-  assert.deepEqual(await style(), { bg: 'rgb(246, 243, 238)', color: 'rgb(30, 35, 39)', rule: 'rgb(217, 211, 201)' });
+  assert.deepEqual(await style(), { bg: 'rgb(255, 255, 255)', color: 'rgb(17, 17, 17)', rule: 'rgb(221, 221, 221)' });
   const results = await new AxeBuilder({ page }).include('.site-footer').analyze();
   assert.deepEqual(results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id), []);
   await context.close();

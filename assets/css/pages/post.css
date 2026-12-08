@@ -8,13 +8,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-meta);
-  text-decoration: none;
-}
-
-.post__back:hover {
-  text-decoration: underline;
+  font-size: var(--text-small);
 }
 
 .post__series-line {
@@ -31,8 +25,8 @@
 
 .post__meta {
   margin: 0.875rem 0 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-meta);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
   line-height: 1.6;
   color: var(--graphite);
 }
@@ -69,8 +63,7 @@
 
 .post__series-label {
   margin: 0 0 0.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-small);
   color: var(--graphite);
 }
 
@@ -93,8 +86,8 @@
 }
 
 .post__series-links a:hover {
-  color: var(--link);
   text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 @media (min-width: 641px) {

@@ -4,13 +4,9 @@
 
 .home-label {
   margin: 0 0 0.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-size: var(--text-small);
+  font-weight: 600;
   line-height: 1.5;
-  text-transform: uppercase;
-  color: var(--graphite);
 }
 
 .home-list {
@@ -51,7 +47,7 @@
 
 .hero__intro .kicker {
   margin-bottom: 0.25rem;
-  font-size: 0.6875rem;
+  font-size: var(--text-meta);
 }
 
 .hero__body {
@@ -97,7 +93,6 @@
     flex-wrap: wrap;
     gap: 0 1.25rem;
     margin-top: 1rem;
-    font-family: var(--font-mono);
     font-size: var(--text-small);
   }
 
@@ -132,7 +127,7 @@
 
   .hero__intro .kicker {
     margin-bottom: 0.875rem;
-    font-size: 0.875rem;
+    font-size: var(--text-body);
   }
 
   .hero__photo {
@@ -173,19 +168,10 @@
   border-top: 0;
 }
 
-.now__cell .home-label {
-  font-size: 0.6875rem;
-}
-
 .now__cell a {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
-  color: var(--ink);
-}
-
-.now__cell a:hover {
-  color: var(--link);
 }
 
 @media (min-width: 900px) {
@@ -204,10 +190,6 @@
   .now__cell:first-child {
     padding-left: 0;
     border-left: 0;
-  }
-
-  .now__cell .home-label {
-    font-size: 0.75rem;
   }
 }
 
@@ -241,9 +223,8 @@
 
 .work-item__meta {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
+  font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
   color: var(--graphite);
 }
 
@@ -266,10 +247,6 @@
   .work-item__media--natural {
     aspect-ratio: auto;
   }
-
-  .work-item__meta {
-    font-size: var(--text-meta);
-  }
 }
 
 @media (min-width: 900px) {
@@ -291,16 +268,13 @@
   padding: 1rem 1.125rem;
   border: 1px solid var(--rule);
   background: var(--raised);
-  font-family: var(--font-mono);
   font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
   line-height: 1.4;
 }
 
 .ledger-preview__title {
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--graphite);
+  font-weight: 600;
 }
 
 .ledger-preview__rows {
@@ -318,12 +292,12 @@
 
 .ledger-preview__rows .is-serving {
   padding: 0.5rem 0.5rem 0.375rem;
-  border-top: 2px solid var(--clay);
-  background: var(--clay-tint);
+  border-top: 2px solid var(--ink);
+  background: var(--paper);
 }
 
 .ledger-preview__version {
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .ledger-preview__rows time {
@@ -335,7 +309,7 @@
 }
 
 .ledger-preview__ok {
-  color: var(--go);
+  font-weight: 600;
 }
 
 @media (min-width: 640px) {
@@ -356,8 +330,8 @@
 /* A range holds two <time>s; the shared rule makes each block, so undo it inside. */
 .timeline__range {
   display: block;
-  font-family: var(--font-mono);
   font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
   color: var(--graphite);
 }
 
@@ -367,16 +341,14 @@
 
 .recognition {
   margin-top: 1.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.7;
+  font-size: var(--text-small);
+  line-height: 1.6;
   color: var(--graphite);
 }
 
 .recognition__label {
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 @media (min-width: 900px) {
@@ -386,7 +358,6 @@
 
   .recognition {
     margin-top: 1.75rem;
-    font-size: var(--text-meta);
   }
 }
 
@@ -415,7 +386,8 @@
 
 .series__link:hover .series__title {
   text-decoration: underline;
-  text-decoration-color: var(--clay);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
 }
 
 /* Covers keep their own shape: fixed width, natural height. */
@@ -428,9 +400,8 @@
 
 .series__meta {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
+  font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
   color: var(--graphite);
 }
 
@@ -461,10 +432,6 @@
   .series__cover {
     width: 100%;
     margin-bottom: 0.875rem;
-  }
-
-  .series__meta {
-    font-size: var(--text-meta);
   }
 
   .series__title {
