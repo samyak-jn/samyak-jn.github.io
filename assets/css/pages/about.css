@@ -1,0 +1,83 @@
+.plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-intro {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1.5rem;
+}
+
+.about-intro__text > p {
+  max-width: 62ch;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.about-intro__portrait {
+  display: block;
+  width: 9rem;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+
+.timeline__item h3 {
+  font-size: 1.125rem;
+}
+
+.timeline__item p {
+  margin: 0.25rem 0 0;
+  max-width: 62ch;
+}
+
+.timeline__item .role {
+  color: var(--graphite);
+}
+
+.skills {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.skills__group h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.skills__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills__list .chip {
+  border-color: var(--rule);
+}
+
+#conferences {
+  scroll-margin-top: 4.5rem;
+}
+
+@media (min-width: 640px) {
+  .about-intro {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2.5rem;
+  }
+
+  .about-intro__portrait {
+    flex: none;
+    width: 12rem;
+  }
+
+  .skills {
+    grid-template-columns: 1fr 1fr;
+  }
+}

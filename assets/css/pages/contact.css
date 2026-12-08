@@ -1,0 +1,29 @@
+.contact__lead {
+  margin: 1rem 0 0;
+  font-size: 1.125rem;
+}
+
+.contact__email {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  margin-top: 1rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .contact__email {
+    font-size: 2rem;
+  }
+}
