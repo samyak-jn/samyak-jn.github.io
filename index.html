@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home · Samyak Jain</title>
+<title>Home | Samyak Jain</title>
 <meta name="description" content="Samyak Jain leads release engineering for Fedora Linux at Red Hat. Work, writing, talks and a little about life away from the terminal.">
 <script>(()=>{try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})()</script>
 <link rel="stylesheet" href="assets/css/tokens.css">
@@ -37,7 +37,7 @@
     <div class="hero__head">
       <img class="hero__photo" src="assets/images/web/portrait.jpg" width="720" height="720" fetchpriority="high" alt="Samyak standing on a balcony with hills and clouds behind him">
       <div class="hero__intro">
-        <p class="kicker">Senior Software Engineer ·&nbsp;Red&nbsp;Hat</p>
+        <p class="kicker">Senior Software Engineer at&nbsp;Red&nbsp;Hat</p>
         <h1 id="hero-title">Hi, I'm Samyak.</h1>
       </div>
     </div>
@@ -57,18 +57,19 @@
     </div>
   </section>
 
-  <section class="now" aria-label="Now">
+  <section class="now" aria-labelledby="now-title">
+    <h2 class="now__title" id="now-title">Now</h2>
     <ul class="home-list now__list">
       <li class="now__cell">
-        <p class="home-label">Now · Work</p>
+        <h3 class="home-label">Work</h3>
         <p>Fedora release engineering lead at Red Hat</p>
       </li>
       <li class="now__cell">
-        <p class="home-label">Now · Writing</p>
+        <h3 class="home-label">Writing</h3>
         <p><a href="#writing">How Fedora ships</a>, a three-part series</p>
       </li>
       <li class="now__cell">
-        <p class="home-label">Now · Life</p>
+        <h3 class="home-label">Life</h3>
         <p>Working, experimenting, and trying to travel in the midst of it</p>
       </li>
     </ul>
@@ -77,7 +78,6 @@
   <section id="work" class="section work-section" aria-labelledby="work-title">
     <div class="section__head">
       <div>
-        <p class="kicker">Selected work</p>
         <h2 id="work-title">Things I've built and run</h2>
       </div>
     </div>
@@ -87,36 +87,36 @@
         <div class="work-item__media">
           <img src="assets/images/releng-series/release-path.png" width="1080" height="1350" loading="lazy" alt="Diagram: the path from Rawhide through branching, freezes and Go/No-Go to a Fedora release">
         </div>
-        <p class="work-item__meta">Red Hat · 2023 → now</p>
+        <p class="work-item__meta">Red Hat, 2023–present</p>
         <h3>Shipping Fedora</h3>
         <p>I run the release side of Fedora: mass rebuilds, branching, composes, freezes and the Go/No-Go meetings that decide when a release goes out.</p>
-        <a class="more-link" href="post.html?slug=how-a-fedora-release-is-made">how a release is made →</a>
+        <a class="more-link" href="post.html?slug=how-a-fedora-release-is-made">how a release is made</a>
       </article>
 
       <article class="work-item">
         <div class="work-item__media ledger-preview">
           <p class="ledger-preview__title">Trust ledger</p>
           <ol class="home-list ledger-preview__rows" aria-label="Ledger entries, newest first">
-            <li class="is-serving"><span class="ledger-preview__version">v14 · release</span><span>Fused attention kernels</span><time datetime="2026-11-28T11:37Z">2026-11-28 11:37 UTC</time></li>
-            <li><span class="ledger-preview__version">v13 · release</span><span>Continuous batching with a tuned window</span><time datetime="2026-11-19T16:02Z">2026-11-19 16:02 UTC</time></li>
-            <li><span class="ledger-preview__version">v12 · genesis</span><span>Baseline engine build</span><time datetime="2026-11-10T09:14Z">2026-11-10 09:14 UTC</time></li>
+            <li class="is-serving"><span class="ledger-preview__version">v14 release</span><span>Fused attention kernels</span><time datetime="2026-11-28T11:37Z">2026-11-28 11:37 UTC</time></li>
+            <li><span class="ledger-preview__version">v13 release</span><span>Continuous batching with a tuned window</span><time datetime="2026-11-19T16:02Z">2026-11-19 16:02 UTC</time></li>
+            <li><span class="ledger-preview__version">v12 genesis</span><span>Baseline engine build</span><time datetime="2026-11-10T09:14Z">2026-11-10 09:14 UTC</time></li>
           </ol>
           <p class="ledger-preview__ok"><span aria-hidden="true">✓</span> Verified</p>
         </div>
-        <p class="work-item__meta">Side project · 2026</p>
+        <p class="work-item__meta">Side project, 2026</p>
         <h3>Release Gate and Trust Ledger</h3>
         <p>A prototype of release discipline for an engine that an agent retunes every few hours: every change gets a gate, a signature and a line in a ledger.</p>
-        <a class="more-link" href="release-gate/">open the prototype →</a>
+        <a class="more-link" href="release-gate/">open the prototype</a>
       </article>
 
       <article class="work-item">
         <div class="work-item__media work-item__media--natural">
           <img src="assets/images/web/debconf20-bof.png" width="846" height="491" loading="lazy" alt="Video call grid from the Android tools session at DebConf20">
         </div>
-        <p class="work-item__meta">Debian · GSoC 2020</p>
+        <p class="work-item__meta">Debian, GSoC 2020</p>
         <h3>Android SDK tools in Debian</h3>
         <p>My Google Summer of Code project with the Debian Android Tools team: packaging Kotlin and the Android toolchain so apps can be built from Debian packages.</p>
-        <a class="more-link" href="post.html?slug=ending-of-an-adventure">read the GSoC write-up →</a>
+        <a class="more-link" href="post.html?slug=ending-of-an-adventure">read the GSoC write-up</a>
       </article>
 
     </div>
@@ -125,7 +125,6 @@
   <section id="path" class="section path" aria-labelledby="path-title">
     <div class="section__head">
       <div>
-        <p class="kicker">The path so far</p>
         <h2 id="path-title">From first Debian patch to Fedora releases</h2>
       </div>
     </div>
@@ -133,22 +132,21 @@
       <li class="timeline__item"><time datetime="2019">2019</time>First contributions to Debian</li>
       <li class="timeline__item"><time datetime="2020">2020</time>Google Summer of Code with Debian
         <img src="assets/images/web/gsoc-mentors.jpg" width="853" height="1280" loading="lazy" alt="Samyak on a video call with his GSoC mentors"></li>
-      <li class="timeline__item"><span class="timeline__range"><time datetime="2020">2020</time> → <time datetime="2021">2021</time></span>Nokia: led the SCM Processor, a 5G data analysis tool</li>
+      <li class="timeline__item"><span class="timeline__range"><time datetime="2020">2020</time>–<time datetime="2021">2021</time></span>Nokia: led the SCM Processor, a 5G data analysis tool</li>
       <li class="timeline__item"><time datetime="2021">2021</time>Joined Red Hat</li>
       <li class="timeline__item"><time datetime="2022">2022</time>Helped run MiniDebConf Goa
         <img src="assets/images/web/minidebconf-goa.jpg" width="1000" height="715" loading="lazy" alt="Samyak with friends on a beach in Goa"></li>
       <li class="timeline__item timeline__item--current"><time datetime="2023">2023</time>Fedora release engineering lead</li>
     </ol>
-    <p class="recognition"><span class="recognition__label">Recognition</span> · Two Red Hat Impact Awards · Nokia Excellence Award · Outreachy mentor · Certified Kubernetes Application Developer · Certified Scrum Product Owner</p>
+    <p class="recognition"><span class="recognition__label">Recognition:</span> two Red Hat Impact Awards, the Nokia Excellence Award, Outreachy mentor, Certified Kubernetes Application Developer and Certified Scrum Product Owner.</p>
   </section>
 
   <section id="writing" class="section" aria-labelledby="writing-title">
     <div class="section__head">
       <div>
-        <p class="kicker">Writing</p>
         <h2 id="writing-title">How Fedora ships, in three parts</h2>
       </div>
-      <a class="section__more" href="blog.html">all writing →</a>
+      <a class="section__more" href="blog.html">all writing</a>
     </div>
     <ol class="home-list series">
       <li>
@@ -185,10 +183,9 @@
     <div class="talks__main">
       <div class="section__head">
         <div>
-          <p class="kicker">Talks &amp; community</p>
           <h2 id="talks-title">On stage and at the booth</h2>
         </div>
-        <a class="section__more" href="about.html#conferences">all talks →</a>
+        <a class="section__more" href="about.html#conferences">all talks</a>
       </div>
       <ul id="talk-list" class="home-list talk-list"><li><a href="about.html#conferences">All talks and events</a></li></ul>
     </div>
@@ -213,7 +210,7 @@
         <li class="chip">Vienna</li>
         <li class="chip">Germany</li>
       </ul>
-      <a class="more-link" href="about.html">more about me →</a>
+      <a class="more-link" href="about.html">more about me</a>
     </div>
   </section>
 

@@ -2,7 +2,7 @@ import { loadJSONList, readingMinutes, seriesNav } from '../lib/content.js';
 import { renderMarkdown } from '../lib/markdown.js';
 
 const root = document.getElementById('post');
-const SUFFIX = ' · Samyak Jain';
+const SUFFIX = ' | Samyak Jain';
 
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
@@ -29,7 +29,7 @@ const postHref = (post) => `post.html?slug=${encodeURIComponent(post.slug)}`;
 
 function showNotFound() {
   document.title = `Post not found${SUFFIX}`;
-  const back = link('blog.html', 'post__back', '← all writing');
+  const back = link('blog.html', 'post__back', 'All writing');
   const p = el('p', null, 'That link does not point to a post. ');
   p.append(link('blog.html', null, 'Back to all writing'), '.');
   root.replaceChildren(back, el('h1', null, 'Post not found'), p);
@@ -73,7 +73,7 @@ function buildSeriesNav(info) {
   if (!info || (!info.prev && !info.next)) return null;
   const nav = el('nav', 'post__series');
   nav.setAttribute('aria-label', 'Series');
-  nav.append(el('p', 'post__series-label', `${info.series} · part ${info.part} of ${info.total}`));
+  nav.append(el('p', 'post__series-label', `${info.series}, part ${info.part} of ${info.total}`));
   const list = el('ul', 'post__series-links');
   for (const [label, target] of [['Previous', info.prev], ['Next', info.next]]) {
     if (!target) continue;
@@ -97,14 +97,20 @@ async function render(post, posts) {
   }
 
   const header = el('header', 'post__header');
-  header.append(link('blog.html', 'post__back', '← all writing'));
+  header.append(link('blog.html', 'post__back', 'All writing'));
   if (info) {
-    header.append(el('p', 'kicker post__series-line', `Part ${info.part} of ${info.total} · ${info.series}`));
+    header.append(el('p', 'kicker post__series-line', `Part ${info.part} of ${info.total} in ${info.series}`));
   }
   header.append(el('h1', null, post.title));
-  const meta = [longDate(post.date), `${readingMinutes(md)} min read`];
-  if (post.tags?.length) meta.push(post.tags.join(', '));
-  header.append(el('p', 'post__meta', meta.join(' · ')));
+  // "Dec 9, 2026, 8 min read" on one line, tags on the next.
+  const meta = el('p', 'post__meta');
+  const time = el('time', null, longDate(post.date));
+  time.dateTime = String(post.date ?? '').slice(0, 10);
+  meta.append(time, `, ${readingMinutes(md)} min read`);
+  if (post.tags?.length) {
+    meta.append(el('br'), `Tags: ${post.tags.join(', ')}`);
+  }
+  header.append(meta);
 
   const parts = [header];
 

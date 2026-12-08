@@ -97,9 +97,9 @@ test('without JS: hero, three work items and the talks fallback', async () => {
 
 test('series reading times are computed, and the static markup has none', async () => {
   const raw = await (await fetch(server.url + PAGE)).text();
-  assert.doesNotMatch(raw, /series__meta">Part \d · \d+ min/);
+  assert.doesNotMatch(raw, /series__meta">Part \d, \d+ min/);
   const { context, page } = await open();
   await page.waitForFunction(() =>
-    [...document.querySelectorAll('.series__meta')].every((n) => /^Part \d · \d+ min$/.test(n.textContent.trim())));
+    [...document.querySelectorAll('.series__meta')].every((n) => /^Part \d, \d+ min read$/.test(n.textContent.trim())));
   await context.close();
 });

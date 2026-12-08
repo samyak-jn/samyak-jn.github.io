@@ -1,21 +1,17 @@
 // Home page: replace the static talks fallback with the newest five events.
 // If the data cannot be loaded, the fallback link to about.html stays.
 
-import { loadJSONList, readingMinutes, talkLabel } from '../lib/content.js';
+import { loadJSONList, readingMinutes, talkBody, talkLabel } from '../lib/content.js';
 
 const LIMIT = 5;
 
 function talkRow(conf) {
-  const { heading, meta } = talkLabel(conf);
   const li = document.createElement('li');
   li.className = 'list-row';
   const when = document.createElement('span');
   when.className = 'list-row__meta';
-  when.textContent = meta;
-  const what = document.createElement('span');
-  what.className = 'talk-list__heading';
-  what.textContent = heading;
-  li.append(when, what);
+  when.textContent = talkLabel(conf).meta;
+  li.append(when, talkBody(document, conf));
   return li;
 }
 
@@ -31,7 +27,8 @@ async function renderTalks() {
   }
 }
 
-// The static markup shows "Part N". Add reading minutes once they are computed.
+// The static markup shows "Part N". Add reading minutes once they are computed
+// ("Part 1, 8 min read").
 async function renderSeriesMinutes() {
   const links = document.querySelectorAll('.series__link[href*="slug="]');
   if (!links.length) return;
@@ -44,7 +41,7 @@ async function renderSeriesMinutes() {
       if (!post?.contentFile || !meta) return;
       const res = await fetch(post.contentFile);
       if (!res.ok) return;
-      meta.textContent = `${meta.textContent.trim()} · ${readingMinutes(await res.text())} min`;
+      meta.textContent = `${meta.textContent.trim()}, ${readingMinutes(await res.text())} min read`;
     }));
   } catch {
     // Keep the static "Part N" labels.

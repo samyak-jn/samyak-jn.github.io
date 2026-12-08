@@ -74,8 +74,8 @@ async function init() {
     const li = el('li', 'series__item');
     const a = el('a', 'series__link');
     a.href = href(post);
-    const metaEl = el('span', 'series__meta', `${post.part} of ${seriesPosts.length}`);
-    timeSetters.get(post.id)?.push((n) => { metaEl.textContent += ` · ${n} min`; });
+    const metaEl = el('span', 'series__meta', `Part ${post.part} of ${seriesPosts.length}`);
+    timeSetters.get(post.id)?.push((n) => { metaEl.textContent += `, ${n} min read`; });
     a.appendChild(metaEl);
     a.appendChild(el('strong', 'series__name', post.title));
     li.appendChild(a);

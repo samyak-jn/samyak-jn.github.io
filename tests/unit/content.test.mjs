@@ -15,16 +15,16 @@ test('readingMinutes', () => {
 test('talkLabel', () => {
   assert.deepEqual(
     talkLabel({ title: 'Flock 2025', type: 'Talk on mentoring', location: 'Prague, Czechia', date: '2025-06' }),
-    { heading: 'Flock 2025 · Talk on mentoring', meta: '2025 · Prague, Czechia' });
+    { event: 'Flock 2025', detail: 'Talk on mentoring', meta: '2025, Prague, Czechia' });
   assert.deepEqual(
     talkLabel({ title: 'Flock', talk: 'X', type: 'T', location: null, date: '2026' }),
-    { heading: 'Flock · X', meta: '2026' });
+    { event: 'Flock', detail: 'X', meta: '2026' });
   assert.deepEqual(
     talkLabel({ title: 'FOSDEM 2024', talk: 'X', type: 'Talk', location: 'Brussels', date: '2024-02' }),
-    { heading: 'FOSDEM 2024 · X', meta: '2024 · Brussels' });
+    { event: 'FOSDEM 2024', detail: 'X', meta: '2024, Brussels' });
   assert.deepEqual(
     talkLabel({ title: 'IndiaFOSS 2026', location: null, date: '2026' }),
-    { heading: 'IndiaFOSS 2026', meta: '2026' });
+    { event: 'IndiaFOSS 2026', detail: null, meta: '2026' });
 });
 
 test('byDateDesc', () => {

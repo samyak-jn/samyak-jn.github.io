@@ -31,3 +31,17 @@ test('no CSS file uses the old accent colours', () => {
     for (const hex of OLD_ACCENTS) assert.ok(!text.includes(hex), `${rel(f)} uses ${hex}`);
   }
 });
+
+// Visible text joins nothing with a middle dot and appends no arrows; the
+// <title> may use " | ". Checks every served page and script.
+const GLYPHS = /·|&middot;|&#183;|→|←|&rarr;|&larr;/;
+
+test('no middle-dot joins or link arrows in served HTML or JS', () => {
+  const html = files(root, '.html').map((f) => [f, readFileSync(f, 'utf8').replace(/<title>[\s\S]*?<\/title>/i, '')]);
+  const js = files(path.join(root, 'assets'), '.js').map((f) => [f, readFileSync(f, 'utf8')]);
+  assert.ok(html.length >= 6 && js.length >= 5, `found ${html.length} html, ${js.length} js`);
+  for (const [f, text] of [...html, ...js]) {
+    const m = text.match(GLYPHS);
+    assert.equal(m, null, `${rel(f)} contains ${m?.[0]}`);
+  }
+});

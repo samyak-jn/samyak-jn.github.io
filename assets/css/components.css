@@ -360,6 +360,17 @@
   font-size: var(--text-small);
 }
 
+/* ---------- Talk row body ---------- */
+
+.talk__event {
+  font-weight: 600;
+}
+
+.talk__detail {
+  display: block;
+  color: var(--graphite);
+}
+
 /* ---------- Chip ---------- */
 
 .chip {

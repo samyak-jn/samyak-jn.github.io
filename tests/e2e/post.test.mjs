@@ -30,11 +30,11 @@ test('series post: title, part line, previous link, head metadata', async () => 
   const { context, page } = await open(`?slug=${SLUG}`);
   await page.waitForSelector('main h1');
   assert.equal(await page.textContent('main h1'), 'Koji, Bodhi and Pungi: a field guide');
-  assert.match(await page.textContent('main'), /Part 3 of 3 · How Fedora ships/);
+  assert.match(await page.textContent('main'), /Part 3 of 3 in How Fedora ships/);
   const prev = page.locator('nav[aria-label="Series"] a', { hasText: 'Previous' });
   assert.equal(await prev.getAttribute('href'), 'post.html?slug=what-is-a-fedora-compose');
   assert.equal(await page.locator('nav[aria-label="Series"] a', { hasText: 'Next' }).count(), 0);
-  assert.equal(await page.title(), 'Koji, Bodhi and Pungi: a field guide · Samyak Jain');
+  assert.equal(await page.title(), 'Koji, Bodhi and Pungi: a field guide | Samyak Jain');
   assert.match(await page.getAttribute('meta[name="description"]', 'content'), /Three tools, three questions/);
   assert.equal(await page.locator('main a.post__back[href="blog.html"]').count(), 1);
   await context.close();
@@ -128,6 +128,6 @@ test('?id=15 opens post 15', async () => {
 test('post date shows month, day and year', async () => {
   const { context, page } = await open('?slug=how-a-fedora-release-is-made');
   await page.waitForSelector('main h1');
-  assert.match(await page.textContent('.post__meta'), /^Dec 9, 2026 · /);
+  assert.match(await page.textContent('.post__meta'), /^Dec 9, 2026, \d+ min read/);
   await context.close();
 });

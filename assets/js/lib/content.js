@@ -9,14 +9,37 @@ export function readingMinutes(markdown, wpm = 220) {
 
 const yearOf = (date) => String(date ?? '').slice(0, 4);
 
+// A talk row: the event name, what I did there (the talk title, else the
+// kind of involvement, else null) and when/where ("2024, Brussels").
 export function talkLabel(conf) {
-  const heading = conf.talk
-    ? `${conf.title} · ${conf.talk}`
-    : (conf.type ? `${conf.title} · ${conf.type}` : conf.title);
+  const detail = conf.talk || conf.type || null;
   const meta = conf.location != null
-    ? `${yearOf(conf.date)} · ${conf.location}`
+    ? `${yearOf(conf.date)}, ${conf.location}`
     : yearOf(conf.date);
-  return { heading, meta };
+  return { event: conf.title, detail, meta };
+}
+
+// The body of a talk row, shared by the home and about pages. The detail sits
+// on its own line; a space keeps the two apart for innerText and readers.
+export function talkBody(doc, conf, href = null) {
+  const { event, detail } = talkLabel(conf);
+  const body = doc.createElement('span');
+  body.className = 'talk';
+  const name = doc.createElement(href ? 'a' : 'span');
+  name.className = 'talk__event';
+  name.textContent = event;
+  if (href) {
+    name.href = href;
+    name.rel = 'noopener';
+  }
+  body.append(name);
+  if (detail) {
+    const d = doc.createElement('span');
+    d.className = 'talk__detail';
+    d.textContent = detail;
+    body.append(' ', d);
+  }
+  return body;
 }
 
 // Newest first. Different years: by year. Same year and both dates carry more
