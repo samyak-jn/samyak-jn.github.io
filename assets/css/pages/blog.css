@@ -1,7 +1,5 @@
 /* Blog index. Phone first; breakpoints 640px and 900px. */
 
-[hidden] { display: none !important; }
-
 .blog-top { padding: 2rem 0 0.5rem; }
 .blog-top h1 { margin: 0 0 0.75rem; }
 .blog-top__lede { margin: 0 0 1.25rem; color: var(--graphite); }
