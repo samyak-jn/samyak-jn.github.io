@@ -81,7 +81,8 @@ test('an unknown stored theme is ignored (OS dark wins)', async () => {
 test('toggle label matches the OS theme when nothing is stored', async () => {
   const { context, page } = await open({ colorScheme: 'dark' });
   assert.equal(await page.getAttribute('.theme-toggle', 'aria-label'), 'Switch to light theme');
-  assert.equal(await page.getAttribute('.theme-toggle', 'aria-pressed'), 'true');
+  assert.equal(await page.getAttribute('.theme-toggle', 'aria-pressed'), null);
+  assert.equal(await page.getAttribute('.theme-toggle', 'hidden'), null);
   await context.close();
 });
 
@@ -223,5 +224,12 @@ test('fonts are self-hosted and load', async () => {
     return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => `${f.family} ${f.weight}`);
   });
   assert.equal(loaded.length, 4, loaded.join(', '));
+  await context.close();
+});
+
+test('toggle is hidden in the markup and stays hidden without JS', async () => {
+  const { context, page } = await open({ colorScheme: 'light', javaScriptEnabled: false });
+  assert.equal(await page.locator('.theme-toggle').isVisible(), false);
+  assert.notEqual(await page.getAttribute('.theme-toggle', 'hidden'), null);
   await context.close();
 });

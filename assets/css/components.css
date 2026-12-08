@@ -14,18 +14,6 @@
   padding-inline: var(--gutter);
 }
 
-.visually-hidden {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .skip {
   position: absolute;
   top: 0.5rem;
@@ -139,6 +127,10 @@
   transition: border-color var(--ease);
 }
 
+.theme-toggle[hidden] {
+  display: none;
+}
+
 .theme-toggle:hover {
   border-color: var(--ink);
 }
@@ -232,19 +224,7 @@
   color: var(--paper);
 }
 
-.btn--primary {
-  border-color: var(--clay);
-  background: var(--clay);
-  color: var(--paper);
-}
-
-.btn--primary:hover {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
-}
-
-/* Solid ink variant of the primary button. */
+/* Solid ink button. */
 .btn--ink {
   border-color: var(--ink);
   background: var(--ink);
@@ -327,7 +307,8 @@
   background: var(--ink);
 }
 
-.timeline__item time {
+.timeline__item time,
+.timeline__item .timeline__date {
   display: block;
   font-family: var(--font-mono);
   font-size: var(--text-meta);
@@ -338,7 +319,8 @@
   background: var(--clay);
 }
 
-.timeline__item--current time {
+.timeline__item--current time,
+.timeline__item--current .timeline__date {
   color: var(--link);
 }
 

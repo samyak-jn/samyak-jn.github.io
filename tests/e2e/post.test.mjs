@@ -117,3 +117,17 @@ test('without JS the page shows the noscript message and no loading text', async
   assert.doesNotMatch(text, /Loading/);
   await context.close();
 });
+
+test('?id=15 opens post 15', async () => {
+  const { context, page } = await open('?id=15');
+  await page.waitForSelector('main h1');
+  assert.equal(await page.textContent('main h1'), 'How a Fedora release is made: from Rawhide to a Tuesday');
+  await context.close();
+});
+
+test('post date shows month, day and year', async () => {
+  const { context, page } = await open('?slug=how-a-fedora-release-is-made');
+  await page.waitForSelector('main h1');
+  assert.match(await page.textContent('.post__meta'), /^Dec 9, 2026 · /);
+  await context.close();
+});

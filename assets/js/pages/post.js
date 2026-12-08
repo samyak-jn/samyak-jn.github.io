@@ -17,6 +17,14 @@ const link = (href, className, text) => {
   return a;
 };
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+// Same style as the blog list ("Dec 9"), with the year added.
+function longDate(date) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(date ?? '');
+  return m ? `${MONTHS[+m[2] - 1]} ${+m[3]}, ${m[1]}` : String(date ?? '');
+}
+
 const postHref = (post) => `post.html?slug=${encodeURIComponent(post.slug)}`;
 
 function showNotFound() {
@@ -94,7 +102,7 @@ async function render(post, posts) {
     header.append(el('p', 'kicker post__series-line', `Part ${info.part} of ${info.total} · ${info.series}`));
   }
   header.append(el('h1', null, post.title));
-  const meta = [post.date, `${readingMinutes(md)} min read`];
+  const meta = [longDate(post.date), `${readingMinutes(md)} min read`];
   if (post.tags?.length) meta.push(post.tags.join(', '));
   header.append(el('p', 'post__meta', meta.join(' · ')));
 
@@ -130,7 +138,8 @@ async function render(post, posts) {
 
 async function init() {
   root.replaceChildren(el('p', null, 'Loading post…'));
-  const key = new URLSearchParams(location.search).get('slug');
+  const params = new URLSearchParams(location.search);
+  const key = params.get('slug') ?? params.get('id');
   if (!key) return showNotFound();
   let posts;
   try {

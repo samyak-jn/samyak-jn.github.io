@@ -12,10 +12,10 @@ if (!isTheme(root.dataset.theme)) delete root.dataset.theme;
 const effectiveTheme = () => (isTheme(root.dataset.theme) ? root.dataset.theme : darkQuery.matches ? 'dark' : 'light');
 
 function wireThemeToggle(button) {
+  button.hidden = false; // shown only when JS can make it work
   const sync = () => {
     const dark = effectiveTheme() === 'dark';
     button.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-    button.setAttribute('aria-pressed', String(dark));
   };
 
   button.addEventListener('click', () => {

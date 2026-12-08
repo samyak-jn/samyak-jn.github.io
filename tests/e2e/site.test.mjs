@@ -60,7 +60,7 @@ for (const url of PAGES) {
       const hidden = await page.evaluate(() => {
         const out = [];
         const skip = (el) =>
-          el.closest('[hidden], noscript, .visually-hidden, .skip');
+          el.closest('[hidden], noscript, .skip');
         for (const el of document.querySelectorAll('main *')) {
           if (skip(el)) continue;
           const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
