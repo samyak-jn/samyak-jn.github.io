@@ -82,7 +82,12 @@ async function init() {
   }
 
   // Tag filters.
-  const tags = [...new Set(posts.flatMap((p) => p.tags ?? []))].sort();
+  const counts = new Map();
+  for (const t of posts.flatMap((p) => p.tags ?? [])) counts.set(t, (counts.get(t) ?? 0) + 1);
+  const tags = [...counts.entries()]
+    .filter(([, n]) => n >= 2)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([t]) => t);
   const filters = $('filters');
   const buttons = ['All', ...tags].map((label) => {
     const b = el('button', null, label);
@@ -98,7 +103,7 @@ async function init() {
     let shown = 0;
     for (const { post, node, row } of entries) {
       const ok = (!state.tag || (post.tags ?? []).includes(state.tag))
-        && (!q || `${post.title} ${post.excerpt ?? ''}`.toLowerCase().includes(q));
+        && (!q || `${post.title} ${post.excerpt ?? ''} ${(post.tags ?? []).join(' ')}`.toLowerCase().includes(q));
       node.hidden = !ok;
       if (ok && row) shown++;
     }

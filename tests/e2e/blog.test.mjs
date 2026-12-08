@@ -73,11 +73,37 @@ test('blog rows: count, first year, heading', async () => {
 test('blog search matches title or excerpt, case-insensitive', async () => {
   const { context, page } = await open();
   await page.fill('input[type=search]', 'Compose');
-  const expected = posts.filter((p) => `${p.title} ${p.excerpt}`.toLowerCase().includes('compose')).length;
+  const matches = (p) => `${p.title} ${p.excerpt} ${p.tags.join(' ')}`.toLowerCase().includes('compose');
+  const expected = posts.filter(matches).length;
   assert.ok(expected > 0);
   assert.equal(await visibleRows(page).count(), expected);
+  const texts = (await visibleRows(page).allInnerTexts()).join('\n');
+  for (const p of posts.filter((x) => !matches(x))) assert.ok(!texts.includes(p.title), p.title);
+  await context.close();
+});
+
+function tagCounts() {
+  const m = new Map();
+  for (const t of posts.flatMap((p) => p.tags)) m.set(t, (m.get(t) ?? 0) + 1);
+  return m;
+}
+
+test('blog filter buttons: All plus tags used by 2+ posts', async () => {
+  const { context, page } = await open();
+  const expected = 1 + [...tagCounts().values()].filter((n) => n >= 2).length;
+  assert.equal(await page.locator('.filters button').count(), expected);
+  assert.equal((await page.locator('.filters button').first().innerText()).trim(), 'All');
+  await context.close();
+});
+
+test('blog search finds a post by a single-use tag', async () => {
+  const { context, page } = await open();
+  const counts = tagCounts();
+  const post = posts.find((p) => p.tags.some((t) => counts.get(t) === 1));
+  const tag = post.tags.find((t) => counts.get(t) === 1);
+  await page.fill('input[type=search]', tag);
   const texts = await visibleRows(page).allInnerTexts();
-  for (const t of texts) assert.ok(t.toLowerCase().includes('compose'), t);
+  assert.ok(texts.some((t) => t.includes(post.title)), `${tag} should show ${post.title}`);
   await context.close();
 });
 
