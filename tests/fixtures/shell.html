@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell fixture | Samyak Jain</title>
+<script>(()=>{try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})()</script>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/IBMPlexSans-Regular.woff2" crossorigin>
+<script type="module" src="assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-nav">
+  <a class="site-nav__name" href="index.html">Samyak Jain</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="about.html">about</a></li>
+      <li><a href="index.html#work">work</a></li>
+      <li><a href="blog.html">writing</a></li>
+      <li><a href="about.html#conferences">talks</a></li>
+      <li><a href="contact.html">contact</a></li>
+    </ul>
+  </nav>
+  <button class="theme-toggle" type="button" hidden aria-label="Switch to dark theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></button>
+</header>
+
+<main id="main" class="wrap">
+  <section class="section">
+    <p class="kicker">Fixture</p>
+    <h1>Shell fixture</h1>
+    <p>One of each shared component, for the shell tests. Not a real page.</p>
+    <p><a class="btn btn--ink" href="#main">Primary button</a> <a class="btn" href="#main">Button</a></p>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <div>
+        <p class="kicker">List rows</p>
+        <h2>Section with a more link</h2>
+      </div>
+      <a class="section__more" href="blog.html">all posts</a>
+    </div>
+    <ul style="list-style:none;margin:0;padding:0">
+      <li class="list-row"><span class="list-row__meta">2024, Brussels</span><span class="talk"><span class="talk__event">Row title</span> <span class="talk__detail">row detail</span></span></li>
+      <li class="list-row"><span class="list-row__meta">2023</span><span class="talk"><span class="talk__event">Second row</span> <span class="talk__detail">a longer detail line that wraps on a narrow screen</span></span></li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="section__head"><h2>Timeline</h2></div>
+    <ol class="timeline">
+      <li class="timeline__item"><time>2019</time>First item</li>
+      <li class="timeline__item"><time>2020–2021</time>Second item</li>
+      <li class="timeline__item timeline__item--current"><time>2023</time>Current item</li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>Chips and figure</h2>
+    <ul style="list-style:none;margin:0 0 1.5rem;padding:0;display:flex;flex-wrap:wrap;gap:8px">
+      <li class="chip">Chip one</li>
+      <li class="chip">Chip two</li>
+    </ul>
+    <figure class="figure" style="max-width:12rem">
+      <img src="assets/images/fedora-mark.png" alt="Fedora logo" width="512" height="512" loading="lazy">
+      <figcaption>A figure caption</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <div class="wrap--read prose">
+      <h2>Prose</h2>
+      <p>Body text with <a href="blog.html">an inline link</a> and <code>inline code</code>. A long URL: <a href="https://example.org/a/very/long/path/that/does/not/break/naturally/on/a/phone/screen/at/all">https://example.org/a/very/long/path/that/does/not/break/naturally/on/a/phone/screen/at/all</a></p>
+      <pre tabindex="0"><code>koji call --json-output getBuild fedora-release-container-base-rawhide-20261208.n.0-0123456789abcdef-a-long-line</code></pre>
+      <blockquote><p>A quote.</p></blockquote>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2 class="site-footer__heading">Hiring, a talk, or a Fedora question?</h2>
+    <a class="site-footer__email" href="mailto:samyak.jn11@gmail.com">samyak.jn11@gmail.com</a>
+    <div class="site-footer__bar">
+      <p>© 2026 Samyak Jain</p>
+      <ul>
+        <li><a href="assets/resume/Samyak_Jain_Resume.pdf">Résumé (PDF)</a></li>
+        <li><a href="https://github.com/samyak-jn">github</a></li>
+        <li><a href="https://www.linkedin.com/in/samyak-jn">linkedin</a></li>
+        <li><a href="https://x.com/jnsamyak">x</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

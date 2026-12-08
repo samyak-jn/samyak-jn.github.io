@@ -3,7 +3,8 @@
   "title": "Koji, Bodhi and Pungi: a field guide",
   "date": "2026-12-09",
   "author": "Samyak Jain",
-  "readTime": "8 min",
+  "series": "How Fedora ships",
+  "part": 3,
   "tags": [
     "fedora",
     "release-engineering",

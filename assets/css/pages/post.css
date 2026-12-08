@@ -1,0 +1,97 @@
+/* Post page: a single reading column (.wrap--read). */
+
+.post {
+  padding-block: 1.75rem 3rem;
+}
+
+.post__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: var(--text-small);
+}
+
+.post__series-line {
+  margin: 0.5rem 0;
+}
+
+.post h1 {
+  margin: 0;
+  font-size: 1.875rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.post__meta {
+  margin: 0.875rem 0 0;
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  color: var(--graphite);
+}
+
+/* Cover: natural aspect ratio, never cropped, never wider than the column. */
+.post__cover-wrap {
+  margin: 1.75rem 0;
+}
+
+.post__cover {
+  display: block;
+  width: auto;
+  max-width: min(100%, 28rem);
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--rule);
+}
+
+.post .prose {
+  margin-top: 1.75rem;
+  overflow-wrap: break-word;
+}
+
+.post__cover-wrap + .prose {
+  margin-top: 0;
+}
+
+/* Series navigation */
+.post__series {
+  margin-top: 2.5rem;
+  padding-top: 0.875rem;
+  border-top: 3px solid var(--ink);
+}
+
+.post__series-label {
+  margin: 0 0 0.25rem;
+  font-size: var(--text-small);
+  color: var(--graphite);
+}
+
+.post__series-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post__series-links a {
+  display: block;
+  padding-block: 0.625rem;
+  min-height: 2.75rem;
+  font-size: 1.1875rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.post__series-links a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+@media (min-width: 640px) {
+  .post h1 {
+    font-size: 2.25rem;
+  }
+}

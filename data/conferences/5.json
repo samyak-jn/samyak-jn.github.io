@@ -2,10 +2,15 @@
   "id": "5",
   "title": "Linux Foundation Open Source Summit",
   "type": "Attendee & Networking",
+  "hidden": true,
   "location": "Vancouver, Canada",
   "date": "2023-09-19",
   "description": "Attended sessions on infrastructure automation, participated in release engineering discussions, and networked with industry leaders.",
-  "image": "assets/images/profile.jpg",
+  "image": null,
   "link": null,
-  "tags": ["Networking", "Infrastructure", "Open Source"]
+  "tags": [
+    "Networking",
+    "Infrastructure",
+    "Open Source"
+  ]
 }
