@@ -1,0 +1,20 @@
+{
+  "id": "18",
+  "title": "Performance is human time too",
+  "date": "2026-12-15",
+  "author": "Samyak Jain",
+  "series": "Release engineering at work",
+  "part": 1,
+  "tags": [
+    "fedora",
+    "release-engineering",
+    "mass-rebuild",
+    "koji",
+    "ansible"
+  ],
+  "image": "assets/images/releng-work/human-time.png",
+  "excerpt": "An 8-hour job you have to babysit is worse than a 5-hour one that runs on its own. What changed in Fedora's mass rebuild and branching, and the boring fixes that mattered most.",
+  "contentType": "markdown",
+  "contentFile": "data/posts/18.md",
+  "slug": "performance-is-human-time"
+}

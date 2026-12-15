@@ -1,0 +1,19 @@
+{
+  "id": "19",
+  "title": "How an async release team runs",
+  "date": "2026-12-15",
+  "author": "Samyak Jain",
+  "series": "Release engineering at work",
+  "part": 2,
+  "tags": [
+    "fedora",
+    "release-engineering",
+    "remote-work",
+    "leadership"
+  ],
+  "image": "assets/images/releng-work/async-team.png",
+  "excerpt": "About 20 tickets a week, a daily write-up, and a call only for what is blocked. How Fedora release engineering works across the Americas, Europe, India and Australia.",
+  "contentType": "markdown",
+  "contentFile": "data/posts/19.md",
+  "slug": "how-an-async-release-team-runs"
+}
